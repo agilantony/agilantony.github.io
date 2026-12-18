@@ -12,13 +12,13 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Scheduling Compliance Scans and Assessing Profile Compliance (Technology Preview)
+# Scheduling compliance scans and assessing profile compliance (Technology Preview)
 
 > **Technology Preview:** Scheduling compliance scans and assessing profile compliance is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production.
 
 You can create and manage compliance scan schedules on the **Schedules** page to fit your operational needs. Only one schedule can scan the same profile on the same cluster. By viewing and filtering scan results on the **Coverage** page, you can monitor compliance status across all clusters.
 
-## Customizing and Automating Your Compliance Scans
+## Customizing and automating your compliance scans
 
 Create a compliance scan schedule to automate recurring checks.
 
@@ -96,7 +96,7 @@ Create a compliance scan schedule to automate recurring checks.
 
 4. *(Optional)* Manually send a report via **Actions -> Send report** (requires a configured email delivery destination).
 
-## Assessing Profile Compliance Across Clusters
+## Assessing profile compliance across clusters
 
 Use the **Coverage** page to assess node and platform compliance across clusters.
 
@@ -110,7 +110,7 @@ Use the **Coverage** page to assess node and platform compliance across clusters
 
 * In the RHACS portal, click **Compliance -> Coverage**.
 
-## Coverage Page Overview
+## Coverage page overview
 
 Schedule filters applied on the **Coverage** page remain active across coverage views until cleared. You can inspect results for a single profile and group profiles by benchmark using the toggle group; compliance percentage reflects passed checks relative to total checks.
 
@@ -118,7 +118,7 @@ Schedule filters applied on the **Coverage** page remain active across coverage 
 
 * **Clusters view:** Lists clusters with **Cluster**, **Last scanned**, **Fail status**, **Pass status**, **Manual status**, **Other status**, and **Compliance**.
 
-## Monitoring and Analyzing the Health of Your Clusters
+## Monitoring and analyzing the health of your clusters
 
 ### Procedure
 
@@ -132,7 +132,7 @@ Schedule filters applied on the **Coverage** page remain active across coverage 
 
 5. *(Optional)* Filter by one or more statuses from the **Compliance status** drop-down (`Pass`, `Fail`, `Error`, `Info`, `Manual`, `Not Applicable`, `Inconsistent`).
 
-## Compliance Scan Status Overview
+## Compliance scan status overview
 
 | Status | Description | 
 | ----- | ----- | 
@@ -144,7 +144,7 @@ Schedule filters applied on the **Coverage** page remain active across coverage 
 | Manual | Manual intervention is required to ensure compliance. | 
 | Inconsistent | The compliance scan data is inconsistent and requires closer inspection and targeted resolution. | 
 
-## Additional Resources
+## Additional resources
 
 * *Using the Compliance Operator with Red Hat Advanced Cluster Security for Kubernetes*
 

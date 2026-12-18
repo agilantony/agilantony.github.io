@@ -12,15 +12,15 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Red Hat Advanced Cluster Security for Kubernetes 4.5 Troubleshooting Collector
+# Red Hat Advanced Cluster Security for Kubernetes 4.5 troubleshooting Collector
 
 Use this guide to retrieve logs and debug issues with a failing RHACS Collector.
 
-## Chapter 1. Retrieving and Analyzing the Collector Logs and Pod Status
+## Chapter 1. Retrieving and analyzing the Collector logs and pod status
 
 The first step in troubleshooting is to retrieve the Collector logs and pod status. Logs help identify root causes, while the most recent pod state reveals termination and failure messages.
 
-### 1.1. Retrieving the Collector Logs
+### 1.1. Retrieving the Collector logs
 
 Depending on your environment and access rights, you can retrieve logs in two ways:
 
@@ -28,7 +28,7 @@ Depending on your environment and access rights, you can retrieve logs in two wa
 
 * From a RHACS diagnostic bundle
 
-#### 1.1.1. Retrieving the Logs with the `oc` or `kubectl` Command
+#### 1.1.1. Retrieving the logs with the `oc` or `kubectl` command
 
 You can fetch logs from a running Collector pod, or from the previous instance if the pod is restarting.
 
@@ -71,11 +71,11 @@ You can fetch logs from a running Collector pod, or from the previous instance i
    
    ```
 
-#### 1.1.2. Retrieving Logs from a RHACS Diagnostic Bundle
+#### 1.1.2. Retrieving logs from a RHACS diagnostic bundle
 
 Download a diagnostic bundle from the RHACS UI and inspect the collected logs for all Collector pods.
 
-### 1.2. Analyzing the Collector Pod Status
+### 1.2. Analyzing the Collector pod status
 
 Inspect the most recent pod state using `oc describe pod` or `kubectl describe pod`.
 
@@ -102,7 +102,7 @@ Inspect the most recent pod state using `oc describe pod` or `kubectl describe p
   
   ```
 
-## Chapter 2. Commonly Occurring Error Conditions
+## Chapter 2. Commonly occurring error conditions
 
 Most errors occur during Collector startup while configuring itself and locating or downloading a kernel driver.
 
@@ -131,7 +131,7 @@ If startup fails, the logs include a diagnostic summary:
 [INFO 2022/11/28 13:21:55] =====================================
 ```
 
-### 2.1. Unable to Connect to the Sensor
+### 2.1. Unable to connect to the Sensor
 
 Sensor provides kernel drivers and CIDR blocks needed during startup. Example failure logs:
 
@@ -157,7 +157,7 @@ Verify that Sensor is running and check the configured `GRPC_SERVER` address on 
 kubectl -n stackrox get pod <collector_pod_name> -o jsonpath='{.spec.containers[0].env[?(@.name=="GRPC_SERVER")].value}'
 ```
 
-### 2.2. Unavailability of the Kernel Driver
+### 2.2. Unavailability of the kernel driver
 
 Collector checks local storage first, then attempts to download a matching driver from Sensor. Example failure logs:
 
@@ -194,7 +194,7 @@ Starting StackRox Collector...
 
 A `404` response indicates no driver is available for the node's kernel, leading to `CrashLoopBackOff`. Check the supported kernel versions list for compatibility.
 
-### 2.3. Failing to Load the Kernel Driver
+### 2.3. Failing to load the kernel driver
 
 If downloading succeeds but loading fails, inspect the logs for BPF or verifier errors:
 
@@ -219,7 +219,7 @@ If downloading succeeds but loading fails, inspect the logs for BPF or verifier 
 
 If you hit a driver-load failure like this, report it to RHACS support or file a GitHub issue with the startup diagnostics.
 
-## Legal Notice
+## Legal notice
 
 Copyright © 2024 Red Hat, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 Unported (`CC-BY-SA`). See the original Red Hat documentation for full trademark and licensing terms.
 

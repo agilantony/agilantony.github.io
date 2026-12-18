@@ -1,22 +1,22 @@
 ---
 layout: default
 title: "Python script for content plan generation"
-category: "Quick reference guide"
+category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Python script that calculates release milestone dates in business days and how to save and run it from the command line, so that I can produce the ACS content plan without rebuilding the schedule by hand each release."
 contributed_to: "RHACS documentation"
 ---
 
-*Quick reference guide* &nbsp;|&nbsp; Contributed to: **RHACS documentation**
+*AI and automation* &nbsp;|&nbsp; Contributed to: **RHACS documentation**
 
 > **User story.** As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Python script that calculates release milestone dates in business days and how to save and run it from the command line, so that I can produce the ACS content plan without rebuilding the schedule by hand each release.
 
 ---
 
-# Content Plan Generator
+# Content plan generator
 
 Use this Python script to generate the ACS release content plan as an AsciiDoc file, with every milestone date calculated in business days from the GA date. The script also converts the plan to HTML and DOCX.
 
-## Generate the Script with Gemini
+## Generate the script with Gemini
 
 Use this prompt to regenerate the script or adapt it for another product. Edit the filename and the milestone list before you run it:
 
@@ -40,7 +40,7 @@ Use this prompt to regenerate the script or adapt it for another product. Edit t
 >
 > * Use the standard library only.
 
-## Refine the Output
+## Refine the output
 
 * Ask it to confirm that a negative offset walks backwards and still skips weekends and holidays. Direction handling is the easiest part to get wrong.
 
@@ -60,7 +60,7 @@ Use this prompt to regenerate the script or adapt it for another product. Edit t
 
 * A holidays text file listing one date per line in `mm/dd/yyyy` format.
 
-## Save the Script
+## Save the script
 
 1. Copy the script from this document.
 
@@ -72,7 +72,7 @@ Use this prompt to regenerate the script or adapt it for another product. Edit t
    chmod +x content-plan-generator.py
    ```
 
-## Run the Script
+## Run the script
 
 1. Preview the plan:
 
@@ -252,9 +252,9 @@ if __name__ == "__main__":
     main()
 ```
 
-## Script Elements
+## Script elements
 
-### What You Are Asked For
+### What you are asked for
 
 * `current_version` and `current_ga_str`: The release you are closing and its GA date. Prep and backlog windows are anchored to this.
 
@@ -268,7 +268,7 @@ if __name__ == "__main__":
 
 * **Holiday links:** Four regional links rendered as a nested list.
 
-### Helper Functions
+### Helper functions
 
 * `read_holidays()`: Loads the holidays file into a set of dates and ignores blank lines.
 
@@ -284,7 +284,7 @@ if __name__ == "__main__":
 
 * `main()`: Collects inputs, computes dates, renders the template, writes the file, and runs conversion.
 
-### Milestone Date Math
+### Milestone date math
 
 * **Release and Publish docs:** The next GA date itself.
 
@@ -302,7 +302,7 @@ if __name__ == "__main__":
 
 * **`portal_setup`:** 3 business days before GA. Computed in `dates`, though not currently included in the schedule table.
 
-### Output and Conversion
+### Output and conversion
 
 * `output_filename`: `content-plan-acs-<next_version>.adoc`.
 
@@ -312,7 +312,7 @@ if __name__ == "__main__":
 
 * `convert_files()` call: Runs automatically after writing the `.adoc` file when not in dry-run mode.
 
-## Things to Know
+## Things to know
 
 * `portal_setup` is calculated in `dates` but omitted from the table; add a row or remove the key if you want to keep the dictionary tidy.
 
@@ -329,4 +329,4 @@ if __name__ == "__main__":
 
 Originally written for Red Hat product documentation. Copyright Red Hat, Inc. Reproduced here as a writing sample.
 
-[&larr; Back to Quick reference guide](./) &nbsp;|&nbsp; [All writing samples](../../)
+[&larr; Back to AI and automation](./) &nbsp;|&nbsp; [All writing samples](../../)

@@ -12,7 +12,7 @@ contributed_to: "CCS team"
 
 ---
 
-# Creating Prow Jobs for `openshift-docs` Branches
+# Creating Prow jobs for `openshift-docs` branches
 
 Consider a use case where you want to create a Prow job for the `rhacs-docs-4.8` branch.
 

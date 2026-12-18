@@ -12,7 +12,7 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Configuring and Integrating the RHACS Plugin with Red Hat Developer Hub
+# Configuring and integrating the RHACS plugin with Red Hat Developer Hub
 
 By configuring and integrating the Red Hat Advanced Cluster Security for Kubernetes (RHACS) plugin with Red Hat Developer Hub (RHDH), you can view security information, assess risks, and take proactive security actions for your deployments without leaving the RHDH environment.
 

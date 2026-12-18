@@ -20,7 +20,7 @@ This document describes how to install and use the `roxctl` command-line interfa
 
 ---
 
-## Table of Contents
+## Table of contents
 
 - [Chapter 1. Installing the `roxctl` CLI](#chapter-1-installing-the-roxctl-cli)
   - [1.1. Installing the `roxctl` CLI by downloading the binary](#11-installing-the-roxctl-cli-by-downloading-the-binary)
@@ -30,30 +30,30 @@ This document describes how to install and use the `roxctl` command-line interfa
   - [2.2. Getting authentication information](#22-getting-authentication-information)
   - [2.3. Authenticating by using the `roxctl` CLI](#23-authenticating-by-using-the-roxctl-cli)
   - [2.4. Configuring and using the `roxctl` CLI in RHACS Cloud Service](#24-configuring-and-using-the-roxctl-cli-in-rhacs-cloud-service)
-- [Chapter 3. Managing Secured Clusters](#chapter-3-managing-secured-clusters)
+- [Chapter 3. Managing secured clusters](#chapter-3-managing-secured-clusters)
   - [3.1. Prerequisites](#31-prerequisites)
   - [3.2. Generating Sensor deployment files](#32-generating-sensor-deployment-files)
   - [3.3. Installing Sensor by using the `sensor.sh` script](#33-installing-sensor-by-using-the-sensorsh-script)
   - [3.4. Downloading Sensor bundles for existing clusters](#34-downloading-sensor-bundles-for-existing-clusters)
   - [3.5. Deleting cluster integration](#35-deleting-cluster-integration)
-- [Chapter 4. Checking Policy Compliance](#chapter-4-checking-policy-compliance)
+- [Chapter 4. Checking policy compliance](#chapter-4-checking-policy-compliance)
   - [4.1. Prerequisites](#41-prerequisites)
   - [4.2. Configuring output format](#42-configuring-output-format)
   - [4.3. Checking deployment YAML files](#43-checking-deployment-yaml-files)
   - [4.4. Checking images](#44-checking-images)
   - [4.5. Checking image scan results](#45-checking-image-scan-results)
-- [Chapter 5. Debugging Issues](#chapter-5-debugging-issues)
+- [Chapter 5. Debugging issues](#chapter-5-debugging-issues)
   - [5.1. Prerequisites](#51-prerequisites)
   - [5.2. Viewing the logs](#52-viewing-the-logs)
   - [5.3. Viewing the current log level](#53-viewing-the-current-log-level)
   - [5.4. Changing the log level](#54-changing-the-log-level)
   - [5.5. Retrieving debugging information](#55-retrieving-debugging-information)
-- [Chapter 6. Generating Build-Time Network Policies](#chapter-6-generating-build-time-network-policies)
+- [Chapter 6. Generating build-time network policies](#chapter-6-generating-build-time-network-policies)
   - [6.1. Using the build-time network policy generator](#61-using-the-build-time-network-policy-generator)
-- [Chapter 7. Image Scanning by Using the `roxctl` CLI](#chapter-7-image-scanning-by-using-the-roxctl-cli)
+- [Chapter 7. Image scanning by using the `roxctl` CLI](#chapter-7-image-scanning-by-using-the-roxctl-cli)
   - [7.1. Scanning images by using a remote cluster](#71-scanning-images-by-using-a-remote-cluster)
   - [7.2. `roxctl image scan` command options](#72-roxctl-image-scan-command-options)
-- [Chapter 8. `roxctl` CLI Command Reference](#chapter-8-roxctl-cli-command-reference)
+- [Chapter 8. `roxctl` CLI command reference](#chapter-8-roxctl-cli-command-reference)
   - [8.1. `roxctl`](#81-roxctl)
   - [8.2. `roxctl central`](#82-roxctl-central)
   - [8.3. `roxctl cluster`](#83-roxctl-cluster)
@@ -371,7 +371,7 @@ INFO: Storing these values under $HOME/.roxctl/login...
 
 ---
 
-## Chapter 3. Managing Secured Clusters
+## Chapter 3. Managing secured clusters
 
 To secure a Kubernetes or an OpenShift Container Platform cluster, you must deploy Red Hat Advanced Cluster Security for Kubernetes (RHACS) services into the cluster. You can generate deployment files in the RHACS portal by navigating to the **Platform Configuration → Clusters** view, or you can use the `roxctl` CLI.
 
@@ -447,7 +447,7 @@ When you generate the Sensor deployment files, `roxctl` creates a directory call
 
 ---
 
-## Chapter 4. Checking Policy Compliance
+## Chapter 4. Checking policy compliance
 
 You can use the `roxctl` CLI to check deployment YAML files and images for policy compliance.
 
@@ -550,7 +550,7 @@ The format is defined in the API reference. To cause Red Hat Advanced Cluster Se
 
 ---
 
-## Chapter 5. Debugging Issues
+## Chapter 5. Debugging issues
 
 Central saves information to its container logs.
 
@@ -622,7 +622,7 @@ You can change the log level to see more or less information in Central logs.
 
 ---
 
-## Chapter 6. Generating Build-Time Network Policies
+## Chapter 6. Generating build-time network policies
 
 The build-time network policy generator is included in the `roxctl` CLI. For the build-time network policy generation feature, `roxctl` CLI does not need to communicate with RHACS Central so you can use it in any development environment.
 
@@ -676,7 +676,7 @@ The `roxctl netpol generate` command supports the following options:
 
 ---
 
-## Chapter 7. Image Scanning by Using the `roxctl` CLI
+## Chapter 7. Image scanning by using the `roxctl` CLI
 
 You can scan images stored in image registries, including cluster local registries such as the OpenShift Container Platform integrated image registry by using the `roxctl` CLI.
 
@@ -745,7 +745,7 @@ The `roxctl image scan` command supports the following options:
 
 ---
 
-## Chapter 8. `roxctl` CLI Command Reference
+## Chapter 8. `roxctl` CLI command reference
 
 ### 8.1. `roxctl`
 

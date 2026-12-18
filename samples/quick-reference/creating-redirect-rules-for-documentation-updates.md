@@ -12,7 +12,7 @@ contributed_to: "CCS team"
 
 ---
 
-# Creating Redirect Rules for Documentation Updates
+# Creating redirect rules for documentation updates
 
 You need to create redirect rules when you migrate or reorganize content within the OpenShift documentation repository to ensure readers are directed to the most up-to-date content.
 
