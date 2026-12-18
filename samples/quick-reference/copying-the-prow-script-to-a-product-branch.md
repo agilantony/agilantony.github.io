@@ -12,7 +12,7 @@ contributed_to: "CCS team"
 
 ---
 
-# Copying the Prow CI Script from the `main` Branch to a Selected Product Branch
+# Copying the Prow CI script from the `main` branch to a selected product branch
 
 This example shows how to copy the Prow CI smoke-test script from the `main` branch to the `rhacs-docs-main` branch.
 

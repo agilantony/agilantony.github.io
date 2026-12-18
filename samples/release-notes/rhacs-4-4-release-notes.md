@@ -12,11 +12,11 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Red Hat Advanced Cluster Security for Kubernetes 4.4 Release Notes
+# Red Hat Advanced Cluster Security for Kubernetes 4.4 release notes
 
 Red Hat Advanced Cluster Security for Kubernetes (RHACS) is an enterprise-ready, Kubernetes-native container security solution that protects applications across the build, deploy, and runtime stages of the application lifecycle. RHACS deploys into your infrastructure and integrates with DevOps tools and workflows to help DevOps and InfoSec teams operationalize security and compliance.
 
-## Release Dates
+## Release dates
 
 | RHACS version | Released on |
 | :--- | :--- |
@@ -27,7 +27,7 @@ Red Hat Advanced Cluster Security for Kubernetes (RHACS) is an enterprise-ready,
 | 4.4.4 | 08 July 2024 |
 | 4.4.5 | 29 August 2024 |
 
-## About This Release
+## About this release
 
 RHACS 4.4 includes the following new features, improvements, and updates:
 
@@ -37,9 +37,9 @@ RHACS 4.4 includes the following new features, improvements, and updates:
 * **Policy:** Enhanced `roxctl deployment check` command; authentication of AWS and GCP integrations using short-lived tokens (Technology Preview).
 * **Vulnerability Management:** Scanner V4 using upstream ClairCore (Technology Preview); filter workload CVEs by component and component source.
 
-## New Features
+## New features
 
-### Scanner V4 Using Upstream ClairCore (Technology Preview)
+### Scanner V4 using upstream ClairCore (Technology Preview)
 
 > **Technology Preview:** Scanner V4 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production SLAs, might not be functionally complete, and are not recommended for production use.
 
@@ -51,13 +51,13 @@ In RHACS 4.4, Scanner V4 integrates capabilities from StackRox Scanner and upstr
 
 > **Note:** Both StackRox Scanner and Scanner V4 are available for scanning workloads in RHACS 4.4. Upgrades and new installations use StackRox Scanner by default; Scanner V4 can be enabled alongside it for image scanning while StackRox Scanner remains required for node and platform scanning. Scanner V4 adds memory and storage requirements.
 
-### New Compliance Capabilities (Technology Preview)
+### New compliance capabilities (Technology Preview)
 
 > **Technology Preview:** Compliance 2.0 is a Technology Preview feature only. Requires the Compliance Operator.
 
 RHACS 4.4 integrates with the Compliance Operator so you can configure, schedule, and run infrastructure scans and review results from RHACS. Future planned capabilities include remediating deficiencies and exporting scan results from the dashboard, creating custom profiles, and workload compliance support.
 
-### Build-Time Network Policy Tools (GA)
+### Build-time network policy tools (GA)
 
 Available through the `roxctl` CLI:
 
@@ -65,11 +65,11 @@ Available through the `roxctl` CLI:
 * `roxctl netpol connectivity map`: Lists connections allowed by network policies in a project.
 * `roxctl netpol connectivity diff`: Lists differences in allowed connections between two project versions.
 
-### Network Graph Enhancements for Internal Entities
+### Network graph enhancements for internal entities
 
 Selected connections to private IP addresses inside the cluster—previously misidentified as external entities—now display as internal entities in the Network graph (for example, after service type changes, pod IP changes on restart, or communication with link-local IP addresses).
 
-### Init-Bundle Graphical User Interface Improvements
+### Init-bundle graphical user interface improvements
 
 Provides a streamlined flow for adding and managing secured clusters in the RHACS portal, along with updated guidance for creating init bundles.
 
@@ -77,56 +77,56 @@ Provides a streamlined flow for adding and managing secured clusters in the RHAC
 
 Discover unsecured clusters across OpenShift and cloud environments (such as Amazon EKS, Google GKE, and Microsoft AKS) by integrating with Red Hat OpenShift Cluster Manager and Paladin Cloud.
 
-### eBPF CO-RE Collection Method Enabled by Default
+### eBPF CO-RE collection method enabled by default
 
 RHACS 4.4 defaults to runtime collection based on eBPF CO-RE (Compile Once-Run Everywhere), migrating automatically on upgrade unless explicitly overridden. Benefits include broader Linux OS compatibility and smoother offline updates without updating Collector support packages.
 
-### CORE BPF Collection Method GA for `ppc64le`
+### CORE BPF collection method GA for `ppc64le`
 
 BPF CO-RE is generally available on `ppc64le` in addition to `x86_64` and `s390x`. Enable it by setting `collector.collectionMethod` to `CORE_BPF`.
 
-### Bring Your Own Database for RHACS Central (GA)
+### Bring your own database for RHACS Central (GA)
 
 You can use your own PostgreSQL-compatible database with Central (in-cluster or external), deployed close to Central services for optimal performance.
 
-### Support for RHACS on ROSA Hosted Control Plane
+### Support for RHACS on ROSA hosted control plane
 
 RHACS 4.4 supports installing and running both Central and secured cluster services on ROSA hosted control plane (HCP) clusters.
 
 > **Note:** Access to primary nodes containing Kubernetes API server audit logs is restricted on HCP clusters, so runtime policies relying on Kubernetes audit log events are not supported there.
 
-### Enhanced `roxctl deployment check` Command
+### Enhanced `roxctl deployment check` command
 
 Adds `--cluster`, `--namespace`, and `--verbose` (including RBAC permission levels and applied network policies), as well as `--file` support for evaluating one or more deployment YAML files.
 
-### Filter Workload CVEs by Component and Component Source
+### Filter workload CVEs by component and component source
 
 In Vulnerability Management 2.0, filter workload vulnerabilities by component name (for example, `actionpack`) and component source (such as `NODEJS` or `OS`).
 
-### Lifecycle Updates
+### Lifecycle updates
 
 Extends the RHACS release lifecycle with full and maintenance support phases.
 
-### Authentication of AWS and GCP Integrations Using Short-Lived Tokens (Technology Preview)
+### Authentication of AWS and GCP integrations using short-lived tokens (Technology Preview)
 
 > **Technology Preview:** Authentication of AWS and GCP integrations using short-lived tokens is a Technology Preview feature only.
 
 * **AWS (ECR, Security Hub, S3):** Supports STS `AssumeRole` via container IAM roles for Amazon EKS and OpenShift clusters.
 * **GCP (Artifact Registry, Container Registry, Security Command Center, Cloud Storage):** Supports workload identity federation for GKE and OpenShift clusters.
 
-### Cluster Discovery Using Cloud Source Integrations
+### Cluster discovery using cloud source integrations
 
 Adds cloud source integrations for Paladin Cloud and Red Hat OpenShift Cluster Manager to match discovered clusters against secured clusters under **Platform Configuration -> Clusters -> Discovered**.
 
-### Short-Lived API Tokens for Central
+### Short-lived API tokens for Central
 
 Supports exchanging OIDC identity tokens for short-lived RHACS-issued API tokens via **Platform Configuration -> Integrations -> Machine access configuration**.
 
-### Migration to Stock Red Hat OpenShift SCCs
+### Migration to stock Red Hat OpenShift SCCs
 
 Moves away from custom `stackrox-*` SCCs in favor of stock Red Hat OpenShift SCCs during manual upgrades using `roxctl`.
 
-## Notable Technical Changes
+## Notable technical changes
 
 * Default `scanner-db` memory increased from `200MiB` to `512MiB`.
 * `scanner-slim` reads additional CAs from the `additional-ca-sensor` secret.
@@ -148,11 +148,11 @@ Moves away from custom `stackrox-*` SCCs in favor of stock Red Hat OpenShift SCC
 * Configurable API token expiration (defaults to 1 year).
 * **Network -> Listening Endpoints** adds pod UID and namespace details and removes endpoints for deleted pods.
 
-## Documentation Additions
+## Documentation additions
 
 * Added a comprehensive `roxctl` CLI command reference guide.
 
-## Deprecated and Removed Features
+## Deprecated and removed features
 
 Status legend: **GA** (General Availability), **TP** (Technology Preview), **DEP** (Deprecated), **REM** (Removed), **NA** (Not applicable).
 
@@ -182,13 +182,13 @@ Status legend: **GA** (General Availability), **TP** (Technology Preview), **DEP
 | CIS Kubernetes v1.5 compliance standard | DEP | DEP | REM |
 | Image pull secret name references (Central & secured cluster components) | GA | DEP | REM |
 
-### Deprecated Features
+### Deprecated features
 
 * `/v1/availableAuthProviders` is deprecated; plan for authenticated access with at least `READ` permission on `Access`.
 * `/v1/tls-challenge` is deprecated; plan for proper authentication on all interactions.
 * Reporting of Istio vulnerabilities is deprecated.
 
-### Removed Features
+### Removed features
 
 * Support for older Helm versions removed; requires Helm 3.9.0 or later.
 * Compliance sunburst widgets removed.
@@ -196,7 +196,7 @@ Status legend: **GA** (General Availability), **TP** (Technology Preview), **DEP
 * Custom `stackrox-*` SCCs replaced by default SCCs.
 * Automatic service account references for legacy named image pull secrets removed; list required secrets explicitly via Helm (`imagePullSecrets.useExisting`) or Operator (`spec.imagePullSecrets`).
 
-## Notice of Upcoming Changes
+## Notice of upcoming changes
 
 * Deployment and secret search terms (`Environment Key`, `Environment Value`, `Environment Variable Source`, `Volume Destination`, `Volume Name`, `Volume ReadOnly`, `Volume Source`, `Volume Type`, `Secret`, `Secret Path`, `Secret Type`, `Cert Expiration`, `Image Pull Secret Registry`) are slated for deprecation/removal and can be toggled via environment flags (`ROX_DEPLOYMENT_ENVVAR_SEARCH`, `ROX_DEPLOYMENT_VOLUME_SEARCH`, `ROX_DEPLOYMENT_SECRET_SEARCH`, `ROX_SECRET_FILE_SEARCH`).
 * **Integrations -> Init Bundle** page is planned for removal in a future release.
@@ -204,9 +204,9 @@ Status legend: **GA** (General Availability), **TP** (Technology Preview), **DEP
 * Upgrades from RHACS 3.74.x or earlier must stop at 4.4.x before upgrading to 4.5 or later.
 * StackRox Scanner enters maintenance mode with ongoing feature development focused on Scanner V4.
 
-## Bug Fixes
+## Bug fixes
 
-### Resolved in Version 4.4.0 (28 March 2024)
+### Resolved in version 4.4.0 (28 March 2024)
 
 * Reduced allocations in Sensor process indicator evaluation and increased default max gRPC payload size from 12 MB to 24 MB.
 * Fixed Jira Cloud integration priority mappings and added creation checks plus a checkbox to disable priority settings.
@@ -215,36 +215,36 @@ Status legend: **GA** (General Availability), **TP** (Technology Preview), **DEP
 * Made compliance trigger scan calls asynchronous with API support for retrieving latest runs.
 * Fixed editing custom vulnerability reports losing report scope references when more than 10 collections exist.
 
-### Resolved in Version 4.4.1 (22 April 2024)
+### Resolved in version 4.4.1 (22 April 2024)
 
 * Fixed filtering newly added or updated policies by category with `roxctl`.
 
-### Resolved in Version 4.4.2 (20 May 2024)
+### Resolved in version 4.4.2 (20 May 2024)
 
 * **Bug fixes:** Fixed Collector `CrashLoopBackOff` on nodes with 128+ cores using `CORE_BPF`; updated Scanner baseline vulnerability data for Red Hat security feed compatibility; fixed network graph crashes/rendering errors on mixed 4.3.6/earlier Central and 4.4.0+ Sensor versions; added `ROX_API_TOKEN_FILE` for `roxctl`; fixed alert updates when violations change.
 * **Changes:** Default telemetry endpoint set to a Red Hat proxy.
 * **Security updates:** Go updated to 1.20.12; `golang.org/x/net` updated from `v0.22.0` to `v0.23.0`.
 
-### Resolved in Version 4.4.3 (11 June 2024)
+### Resolved in version 4.4.3 (11 June 2024)
 
 * **Bug fixes:** Fixed Scanner V4 scanning registries with untrusted TLS certificates when TLS verification is skipped.
 * **Updates:** Collector updated for RHEL 9.4 and kernels newer than `v6.7-rc5`; added DB statistics to diagnostic bundles; updated `github.com/containers/image/v5` (`v5.29.3`) and `github.com/docker/docker` (`v24.0.9`).
 
-### Resolved in Version 4.4.4 (08 July 2024)
+### Resolved in version 4.4.4 (08 July 2024)
 
 * **Bug fixes:** Fixed Sensor image scan cache bypass after upgrading from 4.4.0 to 4.4.1 with unqualified search registries; restored the Namespace filter on the Violations page.
 * **Updates:** Reduced Scanner V4 policy noise (fixable criteria, severity adjustments, and HTTP/2 DoS policy disabled by default); ensured Sensor completes TLS handshakes during secret synchronization.
 
-### Resolved in Version 4.4.5 (29 August 2024)
+### Resolved in version 4.4.5 (29 August 2024)
 
 * **Bug fixes:** Fixed Sensor pull-secret lookup for `openshift.io/internal-registry-auth-token.service-account`; fixed policy enforcement status discrepancies between Configuration Management and Violations; resolved vulnerability reporting differences between Vulnerability Management 2.0 and 1.0.
 * **Security vulnerabilities:** Addressed `CVE-2024-3727`, `CVE-2024-37298`, and `CVE-2024-6104`.
 
-## Known Issues
+## Known issues
 
 * On OpenShift Container Platform 4.12 on IBM Power (`ppc64le`), `CORE_BPF` does not work properly; from RHACS 4.4.1+, Collector automatically falls back to `EBPF` (offline clusters require a support package).
 
-## Image Versions
+## Image versions
 
 | Image | Description | Current version (4.4.5) |
 | :--- | :--- | :--- |

@@ -12,9 +12,9 @@ contributed_to: "CCS toolbox team"
 
 ---
 
-# Using Tig to Browse Git Logs
+# Using Tig to browse Git logs
 
-## Tig Overview
+## Tig overview
 
 Tig is a command-line tool that provides a text-mode interface for browsing Git repositories. With Tig, you can navigate commit logs, inspect file history, check line-level blame information, and review stashes or repository status without leaving the terminal.
 
@@ -26,7 +26,7 @@ Tig is a command-line tool that provides a text-mode interface for browsing Git 
   $ sudo dnf install tig
   ```
 
-## Browsing the Commits in Your Current Branch
+## Browsing the commits in your current branch
 
 ### Procedure
 
@@ -40,14 +40,14 @@ Tig is a command-line tool that provides a text-mode interface for browsing Git 
 
 Tig displays the commit log for the current branch.
 
-### Basic Navigation Keys
+### Basic navigation keys
 
 * **Up / Down Arrow keys:** Scroll through commits.
 * **Enter:** View detailed information about a commit.
 * **h:** Open the help menu with navigation and command options.
 * **q:** Exit Tig.
 
-## Browsing the Commit History for a Single File
+## Browsing the commit history for a single file
 
 This example shows how to view the commit history for `modules/common-attributes.adoc`.
 
@@ -65,7 +65,7 @@ This example shows how to view the commit history for `modules/common-attributes
   $ tig --after="2024-01-01" --before="2024-03-31" -- modules/common-attributes.adoc
   ```
 
-## Browsing Who Changed a File
+## Browsing who changed a file
 
 This example shows how to inspect line-by-line authorship and the commits that introduced changes to `modules/common-attributes.adoc`.
 
@@ -77,7 +77,7 @@ This example shows how to inspect line-by-line authorship and the commits that i
   $ tig blame modules/common-attributes.adoc
   ```
 
-### Example Output
+### Example output
 
 ```text
 | f64984d Kerry Carmichael | 2022-10-19 14:30 -0400  1 // The {product-title} a   |
@@ -91,7 +91,7 @@ This example shows how to inspect line-by-line authorship and the commits that i
 | 509a415 Vikram Goyal     | 2018-11-20 14:26 +1000  9 :toc-title:               |
 ```
 
-## Browsing Your Stash
+## Browsing your stash
 
 Use `tig stash` to review saved stashes and avoid losing track of work in progress.
 
@@ -103,7 +103,7 @@ Use `tig stash` to review saved stashes and avoid losing track of work in progre
   $ tig stash
   ```
 
-### Example Output
+### Example output
 
 ```text
 2024-04-17 16:53 +0530 Agil Antony     WIP on ROX23460-rhacs-docs-4.4: af64914
@@ -114,7 +114,7 @@ Use `tig stash` to review saved stashes and avoid losing track of work in progre
 2022-12-07 15:49 +0530 Somebody Unknown WIP on main: 76cd7fe207 Revert "[OSDOCS...
 ```
 
-## Browsing the Status of Your Git Repository
+## Browsing the status of your Git repository
 
 Use `tig status` to inspect staged, unstaged, and untracked files.
 
@@ -128,7 +128,7 @@ Use `tig status` to inspect staged, unstaged, and untracked files.
    $ tig status
    ```
 
-### Example Output
+### Example output
 
 ```text
 On branch ROX23460-rhacs-docs-4.4. Your branch is ahead of 'upstream/rhacs-docs...
@@ -140,7 +140,7 @@ Untracked files:
 (no files)
 ```
 
-## Performing a Case-Insensitive Search
+## Performing a case-insensitive search
 
 This example searches for `"rhacs"` (case-insensitive) inside `modules/common-attributes.adoc`.
 
@@ -152,7 +152,7 @@ This example searches for `"rhacs"` (case-insensitive) inside `modules/common-at
   $ tig grep -i rhacs modules/common-attributes.adoc
   ```
 
-### Example Output
+### Example output
 
 ```text
 modules/common-attributes.adoc

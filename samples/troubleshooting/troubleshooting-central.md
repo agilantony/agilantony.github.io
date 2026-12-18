@@ -12,11 +12,11 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Red Hat Advanced Cluster Security for Kubernetes 4.5 Troubleshooting Central
+# Red Hat Advanced Cluster Security for Kubernetes 4.5 troubleshooting Central
 
 Use this guide to back up and restore the RHACS Central database using the `roxctl` CLI.
 
-## Chapter 1. Backing Up Central Database by Using the `roxctl` CLI
+## Chapter 1. Backing up Central database by using the `roxctl` CLI
 
 Central stores information about:
 
@@ -28,7 +28,7 @@ Central stores information about:
 
 Regular backups protect configurations, resources, events, and certificates against database failures, corruption, and accidental data loss. You can back up and restore Central using the `roxctl` CLI with either an API token or an administrator password.
 
-### 1.1. On-Demand Backups by Using an API Token
+### 1.1. On-demand backups by using an API token
 
 Back up the entire RHACS database using an API token.
 
@@ -57,7 +57,7 @@ Back up the entire RHACS database using an API token.
 
    Use `--output` to specify the backup file path; otherwise, `roxctl` writes the backup file to the current working directory.
 
-### 1.2. On-Demand Backups by Using the Administrator Password
+### 1.2. On-demand backups by using the administrator password
 
 Back up the entire RHACS database using your administrator password.
 
@@ -85,11 +85,11 @@ Back up the entire RHACS database using your administrator password.
 
    Use `--output` to specify the backup file path; otherwise, `roxctl` writes the backup file to the current working directory.
 
-## Chapter 2. Restoring Central Database by Using the `roxctl` CLI
+## Chapter 2. Restoring Central database by using the `roxctl` CLI
 
 Restore the RHACS Central database using `roxctl` with either an API token or an administrator password.
 
-### 2.1. Restoring by Using an API Token
+### 2.1. Restoring by using an API token
 
 #### Prerequisites
 
@@ -116,7 +116,7 @@ Restore the RHACS Central database using `roxctl` with either an API token or an
    
    ```
 
-### 2.2. Restoring by Using the Administrator Password
+### 2.2. Restoring by using the administrator password
 
 #### Prerequisites
 
@@ -143,7 +143,7 @@ Restore the RHACS Central database using `roxctl` with either an API token or an
    
    ```
 
-### 2.3. Resuming the Restore Operation
+### 2.3. Resuming the restore operation
 
 If a connection drops or you need to go offline during a restore, you can monitor, cancel, or resume it:
 
@@ -165,7 +165,7 @@ If a connection drops or you need to go offline during a restore, you can monito
 >
 > * Restart the restore within 24 hours and before restarting Central, or RHACS cancels it.
 
-## Legal Notice
+## Legal notice
 
 Copyright © 2024 Red Hat, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 Unported (`CC-BY-SA`). See the original Red Hat documentation for full trademark and licensing terms.
 

@@ -12,11 +12,11 @@ contributed_to: "CCS team"
 
 ---
 
-# Peer Review Allocation Script
+# Peer review allocation script
 
 Use this Google Apps Script to assign each writer a peer reviewer at random, ensuring no one reviews themselves. The script writes the result to a Google Sheet tab named `Peer Review Allocations`.
 
-## Generate the Script with Gemini
+## Generate the script with Gemini
 
 Use the following prompt to regenerate the script or adapt it for another team. Edit the names and tab name before running it:
 
@@ -33,7 +33,7 @@ Use the following prompt to regenerate the script or adapt it for another team. 
 > * Comment the code so a non-developer can follow it.
 > * Explain any behaviour that looks like a bug but is mathematically expected.
 
-## Refine the Output
+## Refine the output
 
 * Ask what happens if the last person in the list is matched with themselves after the swap (this produces the wrap-around check).
 * Ask Gemini to explain each function and variable in plain language, and use that explanation to document the script.
@@ -41,7 +41,7 @@ Use the following prompt to regenerate the script or adapt it for another team. 
 
 Test the script across multiple runs before trusting it—every iteration can look plausible even when derangement constraints are edge-tested.
 
-## Save the Script
+## Save the script
 
 1. Open the Google Sheet that will hold the schedule.
 2. Select **Extensions > Apps Script** to open the editor in a new tab.
@@ -50,7 +50,7 @@ Test the script across multiple runs before trusting it—every iteration can lo
 5. Edit the `writers` array to list your team.
 6. Click **Save** (or press `Ctrl+S`).
 
-## Run the Script
+## Run the script
 
 1. Select `allocateSingleRandomReview` from the function selector at the top of the editor.
 2. Click **Run**.
@@ -153,14 +153,14 @@ function allocateSingleRandomReview() {
 }
 ```
 
-## Script Elements
+## Script elements
 
 ### Configuration
 
 * `writers`: The list of writer names to allocate. Add or remove names here.
 * `sheetName`: The tab name written to by the script (created if missing).
 
-### Allocation Logic
+### Allocation logic
 
 * `@OnlyCurrentDoc`: Restricts OAuth authorization scope to the bound spreadsheet.
 * `createSingleAllocation(writers)`: Helper returning a `Map` pairing each writer with a reviewer.
@@ -169,7 +169,7 @@ function allocateSingleRandomReview() {
 * **Wrap-around check**: Handles the edge case where the final entry still self-matches by swapping with index `0`.
 * `allocationMap`: Constructed only after swaps finish so pairings do not shift underneath it.
 
-### Writing to the Sheet
+### Writing to the sheet
 
 * `allocateSingleRandomReview()`: Entry-point function executed from Apps Script.
 * `SpreadsheetApp.getActiveSpreadsheet()`: References the active bound spreadsheet.
@@ -181,7 +181,7 @@ function allocateSingleRandomReview() {
 * `setFontWeight('bold')`: Formats the header row.
 * `getLastRow()`: Positions the timestamp two rows below the table.
 
-## Things to Know
+## Things to know
 
 * With three writers, only two valid derangements exist, so repeats across runs are mathematically expected.
 * To add or remove writers, update the `writers` array.

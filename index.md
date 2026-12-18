@@ -9,6 +9,14 @@ I am a technical writer at Red Hat. These 19 samples are grouped by documentatio
 
 ---
 
+## [AI and automation](./samples/ai-and-automation/)
+
+Guides to automating documentation work with AI assistants and generated scripts, covering how to prompt the tool, save the result, and run it.
+
+- [Automating RHACS patch release notes with Claude Code](./samples/ai-and-automation/automating-rhacs-patch-release-notes-with-claude-code.html)
+- [Set up and authenticate Atlassian MCP server in Claude Code](./samples/ai-and-automation/set-up-and-authenticate-atlassian-mcp-server-in-claude-code.html)
+- [Python script for content plan generation](./samples/ai-and-automation/python-script-for-content-plan-generation.html)
+
 ## [Git workflow](./samples/git-workflow/)
 
 Team workflow documentation for writers working in Git-based documentation repositories.
@@ -25,9 +33,6 @@ Full-length command-line reference guides covering installation, syntax, and ope
 
 Short, task-focused guides that get a reader through one job end to end.
 
-- [Automating RHACS patch release notes with Claude Code](./samples/quick-reference/automating-rhacs-patch-release-notes-with-claude-code.html)
-- [Set up and authenticate Atlassian MCP server in Claude Code](./samples/quick-reference/set-up-and-authenticate-atlassian-mcp-server-in-claude-code.html)
-- [Python script for content plan generation](./samples/quick-reference/python-script-for-content-plan-generation.html)
 - [Peer review allocation apps script guide](./samples/quick-reference/peer-review-allocation-apps-script-guide.html)
 - [How to use the Tig tool to browse commit logs](./samples/quick-reference/using-the-tig-tool-to-browse-commit-logs.html)
 - [How to search and replace with the Vim editor](./samples/quick-reference/search-and-replace-with-the-vim-editor.html)

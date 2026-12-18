@@ -12,7 +12,7 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# RHACS Cloud Service Service Description
+# RHACS Cloud Service service description
 
 ## Introduction to RHACS
 
@@ -32,11 +32,11 @@ Subscriptions can be purchased on the AWS Marketplace and are billed hourly per 
 
 > **Example:** Two secured clusters, each with 5 nodes of 8 vCPUs (for example, `m7g.2xlarge`), total $2 \times 5 \times 8 = 80$ secured cores.
 
-## Security and Compliance
+## Security and compliance
 
 Data in Central is encrypted in transit and at rest, stored with replication and high availability, and backed up on a regular schedule. Cloud data centers support performance and data residency requirements.
 
-### Information Security Guidelines, Roles, and Responsibilities
+### Information security guidelines, roles, and responsibilities
 
 * Red Hat's information security guidelines align with the NIST Cybersecurity Framework and are not outsourced to third parties (see RH-ISIRT resources for FIRST and TF-CSIRT).
 
@@ -54,69 +54,69 @@ Data in Central is encrypted in transit and at rest, stored with replication and
 
   * Dedicated RDS database instances per tenant.
 
-### Vulnerability Management Program
+### Vulnerability management program
 
 Build-time scanning, Product Security tracking, and runtime scanning are paired with periodic updates and rapid patching for critical/important advisories (RHSAs) and urgent/selected high-priority bug fixes (RHBAs).
 
-### Security Exams and Audits
+### Security exams and audits
 
 RHACS Cloud Service does not currently hold standalone external certifications or attestations, while the Red Hat Information Risk and Security Team holds ISO 27001:2013 ISMS certification.
 
-### Systems Interoperability Security
+### Systems interoperability security
 
 Supports registries, CI systems, notifications, workflow tools (ServiceNow, Jira), SIEMs, APIs, and webhooks. Uses mTLS for authentication and end-to-end encryption without requiring a VPN; IP allowlists and file transfers (including SFTP) are not supported.
 
-### Malicious Code Prevention
+### Malicious code prevention
 
 Runs on read-only RHCOS user space with RHACS runtime monitoring and SELinux hardening (anti-virus is not used on Linux hosts). Uses SentinelOne and `osquery` for endpoint security and scans third-party JavaScript libraries in build images.
 
-### Systems Development Lifecycle Security
+### Systems development lifecycle security
 
 Aligned with OWASP and ISO 12207:2017, with threat modeling, automated scanning, public container scan visibility (for example, the Red Hat Ecosystem Catalog Security tab), and end-of-life support planning for third-party dependencies.
 
-### Software Bill of Materials (SBOM)
+### Software bill of materials (SBOM)
 
 Red Hat publishes machine-readable SBOMs (beta SPDX files at `https://access.redhat.com/security/data/sbom/beta/spdx/`) to support procurement, audits, and VEX/CSAF-VEX risk assessments.
 
-### Data Centers and Providers
+### Data centers and providers
 
 Third-party providers supporting subscription/support infrastructure include Flexential (Raleigh primary DB), Digital Realty (Phoenix secondary backup DB), Salesforce (ticketing), AWS (capacity), Akamai (WAF/DDoS), and Iron Mountain (sensitive media destruction).
 
-### Access Control
+### Access control
 
 User accounts use RBAC. SRE access to Central uses OpenShift RBAC with audited access and immediate revocation upon termination.
 
-### Authentication Provider
+### Authentication provider
 
 Configured during Central creation in the Red Hat Hybrid Cloud Console. Red Hat SSO is the default identity provider; local admin login is disabled by default and can only be enabled temporarily by SREs.
 
-### Password Management
+### Password management
 
 Follows NIST-aligned complexity requirements (at least 14 characters across at least three character classes, with MFA/2FA on most systems).
 
-### Remote Access
+### Remote access
 
 Controlled via 2FA VPN, segregated networks with bastion authentication, encrypted sessions, optional customer-initiated Bomgar sessions, and log shipping to Splunk.
 
-### Regulatory Compliance
+### Regulatory compliance
 
 Refer to *Understanding process and security for OpenShift Dedicated* for current compliance details.
 
-### Data Protection
+### Data protection
 
-#### Data Storage Media Protection
+#### Data storage media protection
 
 Uses access logging, automated termination, least privilege, and NIST/FIPS-aligned encryption in transit and at rest (including AWS KMS-managed keys for RDS, rotated annually).
 
-#### Data Retention and Destruction
+#### Data retention and destruction
 
 Records are retained as legally or operationally required and destroyed using secure procedures when no longer needed.
 
-#### Multi-Tenancy
+#### Multi-tenancy
 
 Isolates tenants via OpenShift namespaces, SELinux, and dedicated RDS instances.
 
-#### Data Ownership
+#### Data ownership
 
 Customer metadata in RDS is owned by the customer; Red Hat accesses it only for troubleshooting with permission and audited privilege escalation. On termination, Red Hat can perform a logical/disk wipe on request (physical media destruction is not offered by cloud providers).
 
@@ -128,7 +128,7 @@ Breach containment actions:
 
 * Delete the RHACS instance (which also deletes its RDS instance).
 
-## Metrics and Logging
+## Metrics and logging
 
 * **Service metrics:** Internal to Red Hat.
 
@@ -136,7 +136,7 @@ Breach containment actions:
 
 * **Service logging:** Component logs are internal to Red Hat and not directly exposed to customers.
 
-## Updates and Upgrades
+## Updates and upgrades
 
 Red Hat schedules and executes Central updates/upgrades with commercially reasonable advance notice; upgrades are transparent and require no update-site connectivity. Customers must keep Secured Cluster services upgraded for compatibility (automatic upgrades are recommended).
 
@@ -144,15 +144,15 @@ Red Hat schedules and executes Central updates/upgrades with commercially reason
 
 Multi-AZ deployment protects against single-zone or provider failures.
 
-## Backup and Disaster Recovery
+## Backup and disaster recovery
 
 Encrypted snapshots are stored in regional object storage (AWS S3) as a precautionary SRE measure; Red Hat does not commit to a specific RPO or RTO. Customers should deploy multi-AZ Secured Clusters, and DR plans are reviewed/tested at least annually in Tier 3 facilities.
 
-## Getting Support for RHACS Cloud Service
+## Getting support for RHACS Cloud Service
 
 Use the Red Hat Customer Portal for knowledgebase search, support cases, and documentation, and use Insights in RHACS Cloud Service to identify cluster issues.
 
-## Service Removal
+## Service removal
 
 Delete the RHACS Cloud Service Central instance from the Red Hat Hybrid Cloud Console. Removal is permanent and automatically deletes associated components.
 
@@ -160,7 +160,7 @@ Delete the RHACS Cloud Service Central instance from the Red Hat Hybrid Cloud Co
 
 See *Product Appendix 4: Red Hat Online Services* for subscription fees.
 
-## Service Level Agreement
+## Service level agreement
 
 See *Product Appendix 4: Red Hat Online Services* for SLA terms.
 

@@ -12,15 +12,15 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Red Hat Advanced Cluster Security for Kubernetes 4.5 Telemetry
+# Red Hat Advanced Cluster Security for Kubernetes 4.5 telemetry
 
 Guidance on understanding telemetry and the steps for opting out of telemetry data collection.
 
-## Chapter 1. About Telemetry
+## Chapter 1. About telemetry
 
 Red Hat Advanced Cluster Security for Kubernetes (RHACS) collects anonymized, aggregated information about product usage and product configuration. It helps Red Hat understand how users interact with the product, prioritize improvements, and enhance the user experience.
 
-### 1.1. Information Collected by Telemetry
+### 1.1. Information collected by telemetry
 
 Telemetry does not collect identifying information such as usernames, passwords, or the names or addresses of user resources.
 
@@ -38,15 +38,15 @@ Telemetry collects the following information:
 
 * Errors encountered to identify common issues.
 
-## Chapter 2. Opting Out of Telemetry
+## Chapter 2. Opting out of telemetry
 
 Whether to opt out of telemetry depends on your specific requirements as well as any applicable regulations or compliance policies.
 
-### 2.1. Consequences of Disabling Telemetry
+### 2.1. Consequences of disabling telemetry
 
 You can opt out of telemetry in RHACS. However, because telemetry is embedded as a core component, opting out is strongly discouraged—it limits Red Hat's visibility into product usage and areas to prioritize for improvement.
 
-### 2.2. Disabling Telemetry
+### 2.2. Disabling telemetry
 
 If you have configured telemetry by setting the key in your environment, you can disable telemetry data collection from the RHACS UI.
 
@@ -58,7 +58,7 @@ If you have configured telemetry by setting the key in your environment, you can
 
 3. Scroll down and set **Online Telemetry Data Collection** to **Disabled**.
 
-## Legal Notice
+## Legal notice
 
 Copyright © 2024 Red Hat, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 Unported (`CC-BY-SA`). See the original Red Hat documentation for full trademark and licensing terms.
 

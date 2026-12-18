@@ -12,7 +12,7 @@ contributed_to: "OpenShift Data Foundation documentation"
 
 ---
 
-# Git Workflow
+# Git workflow
 
 This guide covers common Git workflows for technical writers:
 
@@ -25,7 +25,7 @@ This guide covers common Git workflows for technical writers:
 
 ---
 
-## Use Case 1: Make Changes and Push to GitLab
+## Use case 1: Make changes and push to GitLab
 
 ### Procedure
 
@@ -125,7 +125,7 @@ This guide covers common Git workflows for technical writers:
 
 ---
 
-## Use Case 2: Update Content After SME or QE Feedback
+## Use case 2: Update content after SME or QE feedback
 
 ### Prerequisites
 
@@ -179,7 +179,7 @@ This guide covers common Git workflows for technical writers:
 
 ---
 
-## Use Case 3: Merge Verified Changes to the Stage Branch
+## Use case 3: Merge verified changes to the stage branch
 
 ### Prerequisites
 
@@ -224,11 +224,11 @@ This guide covers common Git workflows for technical writers:
 
 ---
 
-## Use Case 4: Cherry-Pick Commits Between Repositories
+## Use case 4: Cherry-pick commits between repositories
 
 Avoid cherry-picking between `main` and `stage` branches across repositories, or when repository structure has diverged significantly.
 
-### Cherry-Picking to the Main Branch
+### Cherry-picking to the main branch
 
 1. Open a terminal and navigate to the target repository.
 2. Check out `master` and pull latest changes:
@@ -268,7 +268,7 @@ Avoid cherry-picking between `main` and `stage` branches across repositories, or
    git push origin master
    ```
 
-### Cherry-Picking to the Stage Branch
+### Cherry-picking to the stage branch
 
 1. Open a terminal and navigate to the target repository.
 2. Check out the target stage branch (for example, `4.8.z-stage`) and pull:
@@ -306,7 +306,7 @@ Avoid cherry-picking between `main` and `stage` branches across repositories, or
 
 ---
 
-## Resolving Merge Conflicts
+## Resolving merge conflicts
 
 1. Identify conflicted files:
 
@@ -332,7 +332,7 @@ Avoid cherry-picking between `main` and `stage` branches across repositories, or
    git push origin master
    ```
 
-## Aborting a Rebase During a Merge Conflict
+## Aborting a rebase during a merge conflict
 
 1. Abort the rebase:
 

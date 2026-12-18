@@ -1,22 +1,22 @@
 ---
 layout: default
 title: "Automating RHACS patch release notes with Claude Code"
-category: "Quick reference guide"
+category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that drafts RHACS patch release notes from a Jira release version and how to save and run it from my ~/.claude/skills folder, so that I can produce the notes without classifying every issue and rewriting house style by hand."
 contributed_to: "RHACS documentation"
 ---
 
-*Quick reference guide* &nbsp;|&nbsp; Contributed to: **RHACS documentation**
+*AI and automation* &nbsp;|&nbsp; Contributed to: **RHACS documentation**
 
 > **User story.** As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that drafts RHACS patch release notes from a Jira release version and how to save and run it from my ~/.claude/skills folder, so that I can produce the notes without classifying every issue and rewriting house style by hand.
 
 ---
 
-# RHACS Patch Release Notes Skill
+# RHACS patch release notes skill
 
 Use this Claude Code skill to produce patch release notes for Red Hat Advanced Cluster Security (RHACS) from a Jira release version. Claude gathers the inputs, syncs the branches, classifies every issue, drafts the notes in house style, lints them with Vale, and pushes a topic branch. You approve each step.
 
-## Save the Skill
+## Save the skill
 
 1. Create the skill folder:
    ```bash
@@ -35,14 +35,14 @@ name: rhacs-patch-release-notes
 description: Create patch release notes for RHACS from a Jira release version. Use when the user asks to create or draft release notes for an RHACS patch or z-stream release.
 ```
 
-### Where the Skill Lives
+### Where the skill lives
 
 - **Folder name:** Becomes the skill name and the slash command. Use lowercase and hyphens only.
 - **Description:** Claude reads this to decide when to invoke the skill. State both what it does and when to use it.
 - **`~/.claude/skills`:** Makes the skill available in every project on your machine.
 - **`<repo>/.claude/skills`:** Makes it available only in that repository. Commit it there to share the skill with your team.
 
-## Dry Run the Workflow
+## Dry run the workflow
 
 To perform a dry run of the **Create the release notes for a patch release** workflow, use the following prompt:
 
@@ -53,11 +53,12 @@ To perform a dry run of the **Create the release notes for a patch release** wor
 
 ## Skill
 
-# Claude Code: RHACS Patch Release Notes Workflow
+````markdown
+# Claude Code: RHACS patch release notes workflow
 
 This file guides Claude on how to generate patch release notes for Red Hat Advanced Cluster Security (RHACS).
 
-### Build and Lint Commands
+### Build and lint commands
 
 - **Linting (Vale only):**
   ```bash
@@ -65,7 +66,7 @@ This file guides Claude on how to generate patch release notes for Red Hat Advan
   ```
 - **General Build:** Documentation is written in AsciiDoc (`.adoc`).
 
-### Release Notes Workflow: "Create the release notes for a patch release"
+### Release notes workflow: "Create the release notes for a patch release"
 
 When this command is triggered, Claude must follow these steps in order:
 
@@ -173,8 +174,9 @@ When this command is triggered, Claude must follow these steps in order:
    ```bash
    git push -u origin <calculated-topic-branch-name>
    ```
+````
 
-## Summary Reference
+## Summary reference
 
 - **Inputs:** Patch release version, GA date, Jira board link, supported doc version branches, Doc ticket link.
 - **Branch handling:** Base branch sync, upstream-cut topic branch, multi-branch sync, related PR check.
@@ -187,4 +189,4 @@ When this command is triggered, Claude must follow these steps in order:
 
 Originally written for Red Hat product documentation. Copyright Red Hat, Inc. Reproduced here as a writing sample.
 
-[&larr; Back to Quick reference guide](./) &nbsp;|&nbsp; [All writing samples](../../)
+[&larr; Back to AI and automation](./) &nbsp;|&nbsp; [All writing samples](../../)

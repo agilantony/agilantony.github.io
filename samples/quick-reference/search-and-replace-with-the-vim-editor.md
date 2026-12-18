@@ -12,13 +12,13 @@ contributed_to: "CCS toolbox team"
 
 ---
 
-# Mastering Search and Replace with the Vim Editor
+# Mastering search and replace with the Vim editor
 
 ## Prerequisites
 
 * You understand the Vim modes for editing and saving. For more information, watch the Vim modes video on YouTube.
 
-## Creating a Sample Text File
+## Creating a sample text file
 
 This example shows you how to create a `sample_text.txt` file.
 
@@ -43,7 +43,7 @@ This example shows you how to create a `sample_text.txt` file.
    :wq
    ```
 
-## Search and Replace with Slash and Dot
+## Search and replace with slash and dot
 
 This example shows you how to replace the word `"article"` with `"tutorial"` in the `sample_text.txt` file.
 
@@ -73,7 +73,7 @@ This example shows you how to replace the word `"article"` with `"tutorial"` in 
 
 > **Tip:** To save your changes and exit, type `:wq` and press **Enter**.
 
-## Search and Replace in a Single Line
+## Search and replace in a single line
 
 This example shows you how to replace the word `"article"` with `"tutorial"` in a single line of `sample_text.txt`.
 
@@ -93,7 +93,7 @@ This example shows you how to replace the word `"article"` with `"tutorial"` in 
 
 3. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Search and Replace in All Lines
+## Search and replace in all lines
 
 This example shows you how to replace `"article"` with `"tutorial"` across every line in `sample_text.txt`.
 
@@ -113,7 +113,7 @@ This example shows you how to replace `"article"` with `"tutorial"` across every
 
 3. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Case-Insensitive Search and Replace
+## Case-insensitive search and replace
 
 This example shows you how to replace all occurrences of `"vim"` with `"baeldung"` regardless of case.
 
@@ -133,7 +133,7 @@ This example shows you how to replace all occurrences of `"vim"` with `"baeldung
 
 3. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Search and Replace Text That Contains Special Characters
+## Search and replace text that contains special characters
 
 This example shows you how to replace `"/file/path"` with `"/path/file"` in `sample_text.txt`.
 
@@ -165,7 +165,7 @@ This example shows you how to replace `"/file/path"` with `"/path/file"` in `sam
 
 4. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Search and Replace with Confirmation
+## Search and replace with confirmation
 
 This example shows you how to replace `"article"` with `"tutorial"` while prompting for confirmation on each match.
 
@@ -185,7 +185,7 @@ This example shows you how to replace `"article"` with `"tutorial"` while prompt
 
 3. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Search and Replace Within Specific Lines
+## Search and replace within specific lines
 
 This example shows you how to limit substitutions to specific lines or ranges.
 
@@ -225,7 +225,7 @@ This example shows you how to limit substitutions to specific lines or ranges.
 
 4. Type `:q!` and press **Enter** to exit without saving (or `:wq` to save and exit).
 
-## Search and Replace an Entire Word
+## Search and replace an entire word
 
 This example shows you how to match the exact word `"cover"` without altering `"covering"`.
 

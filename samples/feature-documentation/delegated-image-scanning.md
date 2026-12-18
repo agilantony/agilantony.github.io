@@ -2,21 +2,21 @@
 layout: default
 title: "Delegated image scanning"
 category: "Feature documentation"
-user_story: "DRAFT - As an RHACS administrator, I want to know how to scan images held in isolated registries that are reachable only from my secured clusters, so that I can enable delegated image scanning without exposing those registries to Central."
+user_story: "As an RHACS administrator, I want to know how to scan images held in isolated registries that are reachable only from my secured clusters, so that I can enable delegated image scanning without exposing those registries to Central."
 contributed_to: "RHACS documentation"
 ---
 
 *Feature documentation* &nbsp;|&nbsp; Contributed to: **RHACS documentation**
 
-> **User story.** DRAFT - As an RHACS administrator, I want to know how to scan images held in isolated registries that are reachable only from my secured clusters, so that I can enable delegated image scanning without exposing those registries to Central.
+> **User story.** As an RHACS administrator, I want to know how to scan images held in isolated registries that are reachable only from my secured clusters, so that I can enable delegated image scanning without exposing those registries to Central.
 
 ---
 
-# Delegated Image Scanning
+# Delegated image scanning
 
 You can have isolated container image registries that are only accessible from your secured clusters. The delegated image scanning feature enables you to scan images from any registry in your secured clusters.
 
-## Enhancing Image Scanning with Delegated Scanning
+## Enhancing image scanning with delegated scanning
 
 By default, Central Services Scanner performs both indexing (identifying components) and vulnerability matching (enriching components with vulnerability data) for images observed in your secured clusters, except for images from the OpenShift Container Platform integrated registry.
 
@@ -24,7 +24,7 @@ For images from the OpenShift Container Platform integrated registry, `Scanner-s
 
 Delegated image scanning extends this workflow by allowing `Scanner-slim` to index images from any registry and send the results to Central for vulnerability matching. If `Scanner-slim` is not installed in a secured cluster, scan requests are sent directly to Central.
 
-## Configuring Delegated Image Scanning
+## Configuring delegated image scanning
 
 A delegated registry configuration controls which registries delegate image scans. For images observed by Sensor, you can delegate scans from no registries, all registries, or specific registries. To delegate scans triggered by the `roxctl` CLI, the Jenkins plugin, or the API, you must also specify a destination cluster and source registry.
 
