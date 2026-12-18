@@ -1,0 +1,10 @@
+title: Agil Antony
+description: Technical writing portfolio
+theme: jekyll-theme-minimal
+show_downloads: false
+
+# READMEs are for browsing the repo on GitHub, not for the published site.
+exclude:
+  - README.md
+  - "**/README.md"
+  - .gitignore
