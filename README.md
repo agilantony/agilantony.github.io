@@ -53,9 +53,3 @@ One Markdown file per sample, kebab-case, named for the sample rather than the
 product version. Each file opens with YAML front matter carrying its title,
 category, user story, and contributing team. On the published site a file named
 `telemetry-guide.md` is served as `telemetry-guide.html`.
-
-## Attribution
-
-Samples drawn from Red Hat product documentation remain copyright Red Hat, Inc.
-and are reproduced here as writing samples. Each page carries an attribution
-line.
