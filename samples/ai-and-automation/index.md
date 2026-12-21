@@ -7,7 +7,7 @@ title: "AI and automation"
 
 Guides to automating documentation work with AI assistants and generated scripts, covering how to prompt the tool, save the result, and run it.
 
-6 samples.
+7 samples.
 
 ---
 
@@ -28,6 +28,12 @@ As a Technical Writer at Red Hat, I want to know how to add and authenticate the
 As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Python script that calculates release milestone dates in business days and how to save and run it from the command line, so that I can produce the ACS content plan without rebuilding the schedule by hand each release.
 
 *Contributed to: RHACS documentation*
+
+### [Peer review allocation apps script guide](./peer-review-allocation-apps-script-guide.html)
+
+As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Google Apps Script that randomly allocates peer reviewers and how to save and run it in Google sheets, so that I can automate the review rotation without writing JavaScript myself.
+
+*Contributed to: CCS team*
 
 ### [Migrated content review skill](./migrated-content-review-skill.html)
 
