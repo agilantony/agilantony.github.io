@@ -1,6 +1,6 @@
 # Writing samples - Agil Antony
 
-19 technical writing samples in 8 categories, grouped by documentation type.
+22 technical writing samples in 8 categories, grouped by documentation type.
 Published as a website at <https://agilantony.github.io>.
 
 ## Start here
@@ -15,7 +15,7 @@ README listing what is inside.
 
 | Documentation type | Samples | Browse here | Read online |
 |---|---|---|---|
-| AI and automation | 3 | [`samples/ai-and-automation/`](./samples/ai-and-automation/) | [link](https://agilantony.github.io/samples/ai-and-automation/) |
+| AI and automation | 6 | [`samples/ai-and-automation/`](./samples/ai-and-automation/) | [link](https://agilantony.github.io/samples/ai-and-automation/) |
 | Git workflow | 1 | [`samples/git-workflow/`](./samples/git-workflow/) | [link](https://agilantony.github.io/samples/git-workflow/) |
 | Command-line reference guide | 1 | [`samples/command-line-reference/`](./samples/command-line-reference/) | [link](https://agilantony.github.io/samples/command-line-reference/) |
 | Quick reference guide | 6 | [`samples/quick-reference/`](./samples/quick-reference/) | [link](https://agilantony.github.io/samples/quick-reference/) |

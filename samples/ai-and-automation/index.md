@@ -7,7 +7,7 @@ title: "AI and automation"
 
 Guides to automating documentation work with AI assistants and generated scripts, covering how to prompt the tool, save the result, and run it.
 
-3 samples.
+6 samples.
 
 ---
 
@@ -28,6 +28,24 @@ As a Technical Writer at Red Hat, I want to know how to add and authenticate the
 As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Python script that calculates release milestone dates in business days and how to save and run it from the command line, so that I can produce the ACS content plan without rebuilding the schedule by hand each release.
 
 *Contributed to: RHACS documentation*
+
+### [Migrated content review skill](./migrated-content-review-skill.html)
+
+As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that compares the AsciiDoc source of record against the published PDF of a migrated guide category and records every deviation in the review tracker, so that I can audit migrated DITA content without reading both versions side by side by hand.
+
+*Contributed to: Customer Content Services (CCS) team*
+
+### [Migrated content fix skill](./migrated-content-fix-skill.html)
+
+As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that triages the recorded review findings for a guide category, fixes the corresponding DITA topics in AEM Guides, and writes the outcome back to the tracker, so that I can apply review feedback without judging every finding and editing every topic by hand.
+
+*Contributed to: Customer Content Services (CCS) team*
+
+### [Preview link check skill](./preview-link-check-skill.html)
+
+As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that audits the Netlify deploy previews of openshift-docs pull requests for broken links and missing anchors and writes a Markdown report, so that I can check a batch of pull requests without opening every preview page myself.
+
+*Contributed to: Customer Content Services (CCS) team*
 
 
 ---

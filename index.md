@@ -5,7 +5,7 @@ title: "Technical writing portfolio"
 
 # Technical writing portfolio
 
-I am a technical writer at Red Hat. These 19 samples are grouped by documentation type. Each entry lists the user story it answers and the team or product it contributed to.
+I am a technical writer at Red Hat. These 22 samples are grouped by documentation type. Each entry lists the user story it answers and the team or product it contributed to.
 
 ---
 
@@ -16,6 +16,9 @@ Guides to automating documentation work with AI assistants and generated scripts
 - [Automating RHACS patch release notes with Claude Code](./samples/ai-and-automation/automating-rhacs-patch-release-notes-with-claude-code.html)
 - [Set up and authenticate Atlassian MCP server in Claude Code](./samples/ai-and-automation/set-up-and-authenticate-atlassian-mcp-server-in-claude-code.html)
 - [Python script for content plan generation](./samples/ai-and-automation/python-script-for-content-plan-generation.html)
+- [Migrated content review skill](./samples/ai-and-automation/migrated-content-review-skill.html)
+- [Migrated content fix skill](./samples/ai-and-automation/migrated-content-fix-skill.html)
+- [Preview link check skill](./samples/ai-and-automation/preview-link-check-skill.html)
 
 ## [Git workflow](./samples/git-workflow/)
 
