@@ -10,9 +10,9 @@ Guides to automating documentation work with AI assistants and generated scripts
 | Set up and authenticate Atlassian MCP server in Claude Code | [`set-up-and-authenticate-atlassian-mcp-server-in-claude-code.md`](./set-up-and-authenticate-atlassian-mcp-server-in-claude-code.md) | Customer Content Services (CCS) team |
 | Python script for content plan generation | [`python-script-for-content-plan-generation.md`](./python-script-for-content-plan-generation.md) | RHACS documentation |
 | Peer review allocation apps script guide | [`peer-review-allocation-apps-script-guide.md`](./peer-review-allocation-apps-script-guide.md) | CCS team |
-| Migrated content review skill | [`migrated-content-review-skill.md`](./migrated-content-review-skill.md) | Customer Content Services (CCS) team |
-| Migrated content fix skill | [`migrated-content-fix-skill.md`](./migrated-content-fix-skill.md) | Customer Content Services (CCS) team |
-| Preview link check skill | [`preview-link-check-skill.md`](./preview-link-check-skill.md) | Customer Content Services (CCS) team |
+| Finding migration defects in DITA output with Claude Code | [`migrated-content-review-skill.md`](./migrated-content-review-skill.md) | Customer Content Services (CCS) team |
+| Applying migrated content review findings with Claude Code | [`migrated-content-fix-skill.md`](./migrated-content-fix-skill.md) | Customer Content Services (CCS) team |
+| Auditing deploy previews for broken links with Claude Code | [`preview-link-check-skill.md`](./preview-link-check-skill.md) | Customer Content Services (CCS) team |
 
 Read these rendered as web pages at <https://agilantony.github.io/samples/ai-and-automation/>.
 

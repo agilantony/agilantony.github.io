@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Migrated content fix skill"
+title: "Applying migrated content review findings with Claude Code"
 category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that triages the recorded review findings for a guide category, fixes the corresponding DITA topics in AEM Guides, and writes the outcome back to the tracker, so that I can apply review feedback without judging every finding and editing every topic by hand."
 contributed_to: "Customer Content Services (CCS) team"
@@ -12,46 +12,184 @@ contributed_to: "Customer Content Services (CCS) team"
 
 ---
 
-# Migrated content fix skill
+# Applying migrated content review findings with Claude Code
 
-Use this Claude Code skill to act on review findings already recorded for a guide category in the preview-site tracker. Claude triages each finding against the human triage precedents already in the sheet, identifies the `.dita` topics to change, drafts and validates the fixes, uploads them to AEM Guides after you approve, and writes the outcome back to the tracker.
+Use this Claude Code skill to apply the review findings already recorded in the preview-site tracker to the migrated DITA topics in AEM Guides. You give Claude a guide category and the published PDF for that category. Claude reads the findings recorded for that category, decides which ones are worth acting on, resolves each one to the DITA topics it affects, drafts and validates the fixes, uploads them to AEM after you approve the diffs, and writes the outcome back to the tracker.
+
+This is the downstream companion to the migrated-content-review skill. That skill finds problems and writes them into the notes column. This one resolves them. It does not re-review the guide and it does not invent findings - its input is the notes column and nothing else.
+
+The skill is read-only on the documentation repository. It never edits an .adoc file; it reads the source only to determine what the content should say. It never uploads to AEM without explicit approval, and every upload creates a version so the change can be rolled back.
+
+## Prerequisites
+
+Set these up once before you run the skill for the first time.
+
+### Tools on your machine
+
+- Claude Code, with the skill saved as described in the next section.
+- The AEM Guides MCP server, configured and authenticated. The skill uses it to browse the DAM, list ditamap contents, download topics, validate DITA, upload files, and check asset status. Run a browse_dam call against your base path once to confirm the connection works.
+- gws, the Google Workspace CLI, authenticated against the account that can read the content inventory and edit the findings tracker.
+- poppler-utils, which provides pdftotext and pdftoppm. The skill uses pdftotext to locate the content a terse finding refers to, and pdftoppm to render a page when it needs to tell a content defect from a rendering defect by eye.
+- python3, used to parse gws JSON output, build the spreadsheet payloads, and apply scripted edits to staged files.
+- git, with a local clone of the documentation repository.
+- diff and xmllint, for reviewing staged changes before they are uploaded.
+
+### Access and inputs
+
+- Edit access to the findings tracker spreadsheet, the same sheet the review skill writes into.
+- Read access to the content inventory spreadsheet, used to join a finding's section name to a published DITA title and a source file path.
+- Write access to the AEM Guides DAM path that holds the migrated topics. Read-only credentials will carry the skill through the approval gate and then fail at the upload.
+- The published PDF for the category you want to fix, downloaded to a local path.
+- The documentation repository checked out on the branch that holds the migrated structure. For RHACS that is rhacs-jtbd, not main.
+
+### Before the first run
+
+- Open the findings tracker and read the rows that already have a disposition in the Fixed? column. Those are the human triage decisions the skill learns from. If the sheet has none yet, triage ten or fifteen rows by hand first - the skill is much weaker without precedents.
+- Confirm the category you want is present in column A of the tracker and that the findings below it are the ones you expect.
+- Confirm nobody has the topics checked out in AEM. An upload against a locked asset fails, and the skill is told not to work around it.
+- Decide whether you have a Jira ID for the change. It lands in the version label and comment, and it is much easier to supply up front than to add afterwards.
 
 ## Save the skill
 
-1. Create the skill folder:
-   ```bash
-   mkdir -p ~/.claude/skills/migrated-content-fix
-   ```
-2. Create a file named `SKILL.md` inside that folder. The file must be named `SKILL.md`.
-3. Add the YAML frontmatter shown below as the first lines of the file.
-4. Paste the workflow content from the **Skill** section of this document below the frontmatter.
-5. Save the file and restart Claude Code so it picks up the new skill.
-6. Verify that the skill loaded by starting Claude Code and typing `/migrated-content-fix`.
+- Create the skill folder:
 
-## Frontmatter
+```bash
+mkdir -p ~/.claude/skills/migrated-content-fix
+```
+
+- Create a file named SKILL.md inside that folder. The file must be named SKILL.md.
+- Add the YAML frontmatter shown below as the first lines of the file.
+- Paste the workflow content from the Skill section of this document below the frontmatter.
+- Save the file and restart Claude Code so it picks up the new skill.
+- Verify that the skill loaded: start Claude Code and type /migrated-content-fix
+
+### Frontmatter
 
 ```yaml
 name: migrated-content-fix
-description: Apply the review findings recorded in the ACS preview-site tracker spreadsheet to the migrated DITA topics in AEM Guides. Triages each finding for a guide category as relevant or not against the human triage precedents already in the sheet, identifies the .dita files to change, drafts and validates the fixes, uploads them to AEM after approval, and records what changed back in the tracker. Use when asked to action, apply, incorporate, or fix the suggested changes or review notes for a guide category such as Reference, Secure, or Observe. While the publication freeze is in force the skill fixes only true publication blockers, and it skips any topic carrying conditional markup such as otherprops, recording the skipped file and attribute in the tracker.
+description: Apply the review findings recorded in the ACS preview-site tracker spreadsheet to the migrated DITA topics in AEM Guides. Triages each finding for a guide category as relevant or not against the human triage precedents already in the sheet, identifies the .dita files to change, drafts and validates the fixes, uploads them to AEM after approval, and records what changed back in the tracker. Use when asked to action, apply, incorporate, or fix the suggested changes or review notes for a guide category such as Reference, Secure, or Observe.
 argument-hint: "[category] [path-to-guide-pdf] (e.g. Reference <path-to-guide-pdfs>/rhacs-reference-<version>.pdf)"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__aem-guides__browse_dam, mcp__aem-guides__search_dam, mcp__aem-guides__download_file, mcp__aem-guides__map_topic_list, mcp__aem-guides__map_metadata, mcp__aem-guides__validate_dita, mcp__aem-guides__upload_content, mcp__aem-guides__check_status
 ```
 
 ### Where the skill lives
 
-- **Folder name:** Becomes the skill name and the slash command. Use lowercase and hyphens only.
-- **Description:** Claude reads this to decide when to invoke the skill. State both what it does and when to use it.
-- **`~/.claude/skills`:** Makes the skill available in every project on your machine.
-- **`<repo>/.claude/skills`:** Makes it available only in that repository. Commit it there to share the skill with your team.
+- Folder name - becomes the skill name and the slash command. Use lowercase and hyphens only.
+- description - Claude reads this to decide when to invoke the skill. Name the verbs writers actually use - action, apply, incorporate, fix - because this skill is usually asked for in those words rather than by name.
+- argument-hint - shown in the slash command menu. Optional, but it tells the writer what to type.
+- allowed-tools - the tools the skill may use. This skill needs Bash for gws, git, and the PDF tools, Edit and Write for staging files locally, and the AEM Guides MCP tools for everything that touches the DAM. Listing the MCP tools explicitly is what keeps the skill from falling back to manual browser steps.
+- ~/.claude/skills - makes the skill available in every project on your machine.
+- `<repo>`/.claude/skills - makes it available only in that repository. Commit it there to share the skill with your team.
 
-## Guard rails
+## Run the skill
 
-Two rules keep the skill safe to run against published content:
+Start Claude Code in your documentation repository and type the slash command. You can pass the category and PDF path as arguments, or let Claude ask for them.
+```text
+/migrated-content-fix Reference <path-to-guide-pdfs>/rhacs-reference-<version>.pdf
+```
 
-- **Publication freeze.** While a freeze is in force the skill fixes only true publication blockers and leaves everything else recorded but untouched.
-- **Conditional markup.** Any topic carrying conditional attributes such as `otherprops` is skipped rather than edited, and the skipped file and attribute are recorded in the tracker.
+Claude echoes back the category, the PDF path, the repository root, the branch, and the staging directory, then works through the run. There are two points where it comes back to you. The first is after triage, when it reports how many findings it judged relevant and why - that is the cheapest moment to overrule a verdict, because no topic has been opened yet. The second is the approval gate, where it shows you every file it wants to change and the full unified diff for each, and stops. Nothing reaches AEM until you say so.
+
+After uploading it confirms each asset's status, re-downloads a changed file to check that what landed is what it sent, and writes the outcome of every row back to the tracker.
+
+## Dry run the workflow
+
+To see what the skill would do without touching AEM or the tracker, run it with this instruction:
+```text
+I want to perform a DRY RUN of the migrated-content-fix skill for the <category> guide.
+Do the full triage and show me the table of verdicts with your reasoning.
+Resolve the DITA files and show me the staged diffs.
+Do not write anything to the tracker spreadsheet.
+Do not upload anything to AEM.
+Show me the exact gws commands and upload_content calls you would run instead.
+```
+
+A dry run is the quickest way to check that your triage precedents are producing sensible verdicts and that your topic resolution is finding the right files, before you version a single asset. It is worth doing in a small category the first time.
+
+## Customize the skill for your team
+
+The skill as written is wired to the RHACS findings tracker, the RHACS content inventory, the openshift-docs repository, and one AEM DAM path. Every one of those is a value in the SKILL.md file, not logic, so another writing team can adopt the skill by editing the file. Work through the sections below in order. The first four are required for any team; the rest are tuning.
+
+### 1. Point the skill at your repository and branch
+
+In the Input section of SKILL.md, change the two defaults:
+- **Repo root** - /path/to/your/docs/repo
+- **Branch** - your-migration-branch
+
+The branch confirmation step exists because the migrated structure usually does not exist on the default branch. Reading the wrong branch produces a confident fix based on wording that was never published.
+
+### 2. Replace the findings tracker
+
+Change the tracker spreadsheet ID and tab name in the Fixed resources table, then update the column table to match your sheet. The skill needs five things from the tracker, and the division between them matters more than the letters:
+
+- A way to find where a category starts and ends. The skill uses non-empty cells in column A as category headers and treats everything until the next non-empty cell as that category's findings.
+- A section column and a notes column. The notes column is the skill's only input.
+- A human disposition column. This is the hard stop - any row with a value here is skipped entirely. Keep a column that means this even if you rename it.
+- Three columns the skill may write: whether the finding is relevant, which DAM paths it resolved to, and what was actually done.
+- A final human sign-off column the skill must not touch.
+
+Keep the instruction that the skill only ever writes to its own three columns and never inserts or deletes rows. The tracker is shared and usually open in somebody else's browser while the skill runs.
+
+### 3. Point the skill at your DITA repository
+
+Change the AEM base path and navigation map in the Fixed resources table. If you use a different CCMS, this is the section that changes most: replace the MCP tool names in Step 4, Step 7, and Step 8 with your system's equivalents for listing a map, downloading a topic, validating, and uploading with a version.
+
+Whatever system you use, keep three properties. Uploads must create a version, because that is what makes the run reversible. Validation must happen before upload, not after. And a locked or checked-out asset must stop the skill for that file rather than trigger a workaround.
+
+### 4. Replace the content inventory
+
+The inventory is how the skill turns a section name in the tracker into a file path in the CCMS. Replace the spreadsheet ID and tab name, then update the column list in the Fixed resources section. The join the skill relies on is the published topic title: it matches the tracker's section against the inventory's title column, then derives the topic filename from the source path in the same row.
+
+If your team keeps no inventory, delete route 1 in Step 4 and let the skill fall back to listing the ditamap and matching on title. That works, it is just slower and more prone to the duplicate-title trap described in the same step.
+
+### 5. Adjust the category list
+
+The Input section lists the fourteen RHACS job-based categories. Replace them with your own. If your guide set is not organized by category, replace the category input with whatever unit of work matches how your tracker is grouped - one publication, one ditamap, one release.
+
+### 6. Rebuild the triage precedents
+
+Step 2 is the heart of this skill and the part that will not transfer. It teaches Claude what your team means by a finding being worth fixing, for example, from the rows a human has already disposed of in your own sheet.
+
+The organizing idea is worth keeping whatever your content: the discriminator is whether the fix lives inside a topic's content. Two migration defects can look identical in a PDF and land on opposite sides of that line. A missing table caption is content you can add to the topic, so it is actionable. An all-caps label that the conversion stylesheet emits above every step note is not, however wrong it looks, because no edit to the topic will change it. Navigation placement, parent and child title repetition, and missing legal front matter fall the same way - real problems, but not problems this skill can solve.
+
+To adapt the section, read every dispositioned row in your tracker and sort the notes into the three lists the skill uses: fixable in topic content, not fixable in topic content, and blocked or undecidable. Replace the examples with ones taken verbatim from your sheet. Claude follows concrete examples far more closely than an abstract rule, and a borderline note is resolved by naming the closest precedent rather than by reasoning from first principles.
+
+Keep the instruction that the relevance column is binary. Human triage columns tend to accumulate values like N/A, deferred, and long explanatory sentences. The skill has to collapse all of those to a yes or a no, and saying so explicitly prevents it from inventing a third state.
+
+### 7. Tune the topic-resolution order
+
+Step 4 resolves a finding to the files it affects, and the warning at the top of it is the one most worth keeping: do not assume the topics live in the folder named after the category. On the RHACS Reference guide a single ditamap pulled forty topics from seven different folders. Folder is a weak signal; the map is authoritative.
+
+The two traps named in the step are both worth keeping in some form. Duplicate titles are common after a migration that flattened a nesting level, so the instruction to disambiguate on body content rather than title saves a wrong-file edit. Stub topics - a title and a short description over an empty body - produce findings that are accurate but not actionable, because filling them is authoring rather than fixing.
+
+### 8. Rewrite the outcome-note style
+
+Step 9 writes what actually happened back to the tracker, in the same voice as the findings the reviewers wrote. Replace the example lines with ones in your own house style. The six cases the step distinguishes are worth keeping whatever the wording: applied, already correct, verdict revised once the live content was in view, not relevant, blocked, and attempted and failed.
+
+The already correct case earns its place. On the RHACS Reference run, two findings described defects that had been fixed since the PDF was generated. Recording that explicitly tells the next person that the PDF is stale, which is more useful than a blank cell and stops the same finding being re-raised.
+
+### 9. Keep the approval gate and the versioning
+
+Do not delete the approval gate in Step 8, and do not let it soften into a summary. It exists because a skill that is right about ninety per cent of its edits is still a skill that will quietly change content nobody reviewed. The gate requires a table of every file, the tracker rows driving each change, and the full unified diff - and the diff is only readable because Step 7 forbids reformatting, reindenting, and drive-by improvements. The two rules work together; dropping either one makes the other useless.
+
+Keep the line that approval for one batch does not carry to a later one, and keep createVersion set to true. Between them they mean the worst outcome of a bad run is a rollback rather than an incident.
+
+### Checklist for a new team
+
+- Repository root and branch updated in the Input section.
+- Tracker spreadsheet ID, tab name, header row, and column mapping updated.
+- The human disposition column and the sign-off column identified and marked read only.
+- CCMS base path, navigation map, and tool names updated.
+- Inventory spreadsheet ID, tab name, and join column updated, or route 1 of Step 4 removed.
+- Category list replaced.
+- Triage precedents rebuilt from your own dispositioned rows, with the three lists repopulated.
+- Outcome-note examples in Step 9 replaced with your house wording.
+- Approval gate, minimal-diff rule, and versioning left as they are.
+- Dry run completed against one small category before the first real upload.
 
 ## Skill
+
+The full contents of `SKILL.md` follow, below the frontmatter shown above.
 
 ````text
 # Migrated content fix
@@ -200,7 +338,7 @@ more topics in `Get started`, `Install`, `Upgrade`, `Discover`, `Administer`, an
 
 Confirm these, defaulting silently if the user does not object:
 
-- **Repo root** — `~/ACS/admin-CCSINTL4110`
+- **Repo root** — `<path-to-docs-repo>`
 - **Branch** — `rhacs-jtbd`. Verify with `git branch --show-current` before reading any
   `.adoc`; the content does not exist in this form on `main`.
 - **Staging directory** — `/tmp/mcf-<category>/`
@@ -293,7 +431,7 @@ Note that column E is **binary**. Both the `N` and the `N/A` precedents map to `
 - Wrong or imprecise wording, grammar, or articles: `"a OpenShift Platform Plus
   subscription"` should be `"an"`.
 - Duplicated words: `"Use use --set imagePullSecrets.allowNone=true"`.
-- Technically incorrect or stale claims, especially 4.11 content that is wrong for <version> —
+- Technically incorrect or stale claims, especially 4.11 content that is wrong for 5.0 —
   anything asserting StackRox Scanner still exists.
 - Version values baked in at migration: `{rhacs-version}` frozen at `4.11.0` in download
   URLs and image tags.
@@ -328,7 +466,7 @@ Note that column E is **binary**. Both the `N` and the `N/A` precedents map to `
 
 - Blocked on an unmerged upstream PR. Cite the PR in column G.
 - An open question to the team with no determinate right answer.
-- Content slated for deletion in <version>, where the fix is not worth it.
+- Content slated for deletion in 5.0, where the fix is not worth it.
 - Broken in the `.adoc` source and awaiting a source-side decision.
 - Explicitly not reviewed.
 
@@ -635,14 +773,41 @@ the human's call.
   is better raised with the conversion team as a batch than fixed topic by topic.
 ````
 
-## Summary reference
+## Prompt elements
 
-- **Inputs:** Guide category and a path to the published guide PDF.
-- **Triage:** Each finding judged relevant or not against the human precedents already recorded in the sheet.
-- **Scope:** Only true publication blockers while a freeze is in force; topics with conditional markup are skipped and logged.
-- **Fixes:** DITA topics drafted, validated, and uploaded to AEM Guides.
-- **Approval:** An explicit gate before anything is uploaded.
-- **Output:** Triage decisions and applied changes written back to the tracker, followed by a summary report.
+What each part of the skill is doing, and why it is written that way.
+
+### Inputs you supply
+
+The category and the PDF path. Everything else is derived. The skill refuses to start with only one of the two, and it verifies the git branch before reading any source file, because both mistakes produce work that looks right and is wrong.
+
+### Column d as a hard stop
+
+A finding a human has already disposed of is skipped completely - not re-assessed, not annotated, not touched. This is stated in the Rules block at the top rather than in the step where it applies, because it is the rule most likely to be eroded by a plausible-sounding reason to make an exception.
+
+### Triage by precedent, not by rule
+
+Step 2 reads the human verdicts already in the sheet and reconstructs the reasoning behind them, rather than applying a list of categories. The lists in the step are a summary of those precedents, not a replacement for them. When a note is borderline the instruction is to name the closest precedent row and follow it, and when nothing fits, to mark it not relevant and explain why rather than guess at a fix.
+
+### The current content is the authority
+
+Step 5 is the correction to the obvious but wrong way to build this skill, which is to trust the PDF the reviewer was looking at. The PDF is a historical snapshot. The only question that matters is whether the problem exists in the DITA that is in the CCMS right now. A finding is not dismissed because the PDF looks fine, and not actioned because the PDF looks wrong. The PDF is kept for two narrow jobs: locating the content a terse note refers to, and telling a content defect from a rendering defect.
+
+This is also why Step 5 is allowed to overturn a Step 3 verdict. Triage happens before any topic is open, so the first look at real content is the first chance to find that what reads like a content defect is correct in source and wrong only in the render. The skill is required to rewrite the verdict and say so, rather than quietly skip the row.
+
+### Staging and diffs
+
+Every edit is made to a copy in a staging directory with the original kept alongside, so a unified diff is always available. The editing rules are deliberately restrictive - change only what the finding describes, preserve the declaration, DOCTYPE, and root id exactly, no reformatting - because the diff is the only thing the reviewer at the approval gate actually reads. A diff with incidental reindentation in it does not get reviewed; it gets waved through.
+
+### The approval gate
+
+Step 8 is a full stop, not a notification. It presents the file table, the diffs, and everything the skill decided not to fix after investigating, then waits. Uploads create a version and are batched per topic. A checked-out asset ends the attempt for that file and is recorded as not applied, rather than retried or worked around, because the lock usually means somebody else is editing it.
+
+### Tracker writes
+
+The skill writes three columns and reads each range back after writing it. Payloads are built in Python and passed from a file rather than inlined in the shell, because findings and outcome notes are full of quotes and apostrophes. Row numbers are re-derived at run time, never cached, because the review skill inserts rows into the same sheet and everything below a new category shifts down. Skipped rows are written as empty strings so the positional alignment of the range holds.
+
+What the skill never writes is the disposition column or the sign-off column. Deciding that a finding is fixed, and that the check is complete, stays with a person.
 
 
 ---

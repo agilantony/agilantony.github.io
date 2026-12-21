@@ -17,9 +17,9 @@ Guides to automating documentation work with AI assistants and generated scripts
 - [Set up and authenticate Atlassian MCP server in Claude Code](./samples/ai-and-automation/set-up-and-authenticate-atlassian-mcp-server-in-claude-code.html)
 - [Python script for content plan generation](./samples/ai-and-automation/python-script-for-content-plan-generation.html)
 - [Peer review allocation apps script guide](./samples/ai-and-automation/peer-review-allocation-apps-script-guide.html)
-- [Migrated content review skill](./samples/ai-and-automation/migrated-content-review-skill.html)
-- [Migrated content fix skill](./samples/ai-and-automation/migrated-content-fix-skill.html)
-- [Preview link check skill](./samples/ai-and-automation/preview-link-check-skill.html)
+- [Finding migration defects in DITA output with Claude Code](./samples/ai-and-automation/migrated-content-review-skill.html)
+- [Applying migrated content review findings with Claude Code](./samples/ai-and-automation/migrated-content-fix-skill.html)
+- [Auditing deploy previews for broken links with Claude Code](./samples/ai-and-automation/preview-link-check-skill.html)
 
 ## [Git workflow](./samples/git-workflow/)
 
