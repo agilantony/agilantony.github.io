@@ -35,19 +35,19 @@ As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generat
 
 *Contributed to: CCS team*
 
-### [Migrated content review skill](./migrated-content-review-skill.html)
+### [Finding migration defects in DITA output with Claude Code](./migrated-content-review-skill.html)
 
 As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that compares the AsciiDoc source of record against the published PDF of a migrated guide category and records every deviation in the review tracker, so that I can audit migrated DITA content without reading both versions side by side by hand.
 
 *Contributed to: Customer Content Services (CCS) team*
 
-### [Migrated content fix skill](./migrated-content-fix-skill.html)
+### [Applying migrated content review findings with Claude Code](./migrated-content-fix-skill.html)
 
 As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that triages the recorded review findings for a guide category, fixes the corresponding DITA topics in AEM Guides, and writes the outcome back to the tracker, so that I can apply review feedback without judging every finding and editing every topic by hand.
 
 *Contributed to: Customer Content Services (CCS) team*
 
-### [Preview link check skill](./preview-link-check-skill.html)
+### [Auditing deploy previews for broken links with Claude Code](./preview-link-check-skill.html)
 
 As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that audits the Netlify deploy previews of openshift-docs pull requests for broken links and missing anchors and writes a Markdown report, so that I can check a batch of pull requests without opening every preview page myself.
 

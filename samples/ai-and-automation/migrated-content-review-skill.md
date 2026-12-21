@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Migrated content review skill"
+title: "Finding migration defects in DITA output with Claude Code"
 category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that compares the AsciiDoc source of record against the published PDF of a migrated guide category and records every deviation in the review tracker, so that I can audit migrated DITA content without reading both versions side by side by hand."
 contributed_to: "Customer Content Services (CCS) team"
@@ -12,23 +12,54 @@ contributed_to: "Customer Content Services (CCS) team"
 
 ---
 
-# Migrated content review skill
+# Finding migration defects in DITA output with Claude Code
 
-Use this Claude Code skill to review documentation migrated from AsciiDoc into DITA in AEM Guides. Claude reads the AsciiDoc source of record, extracts the published PDF for one guide category, compares the two, and records every deviation in the review tracker spreadsheet. The skill is read-only on the documentation repository and never edits `.adoc` files.
+Use this Claude Code skill to review documentation that has been migrated from AsciiDoc into DITA in AEM Guides. You give Claude a guide category and the published PDF for that category. Claude reads the AsciiDoc source of record, extracts the PDF, compares the two, and records every deviation it finds in the review tracker spreadsheet.
+
+This is the upstream half of a pair. This skill finds problems and writes them into the notes column. The companion `migrated-content-fix` skill reads that column and resolves them. Keeping the two apart means a finding is always reviewed by a human before anything is edited.
+
+The skill is read-only on the documentation repository. It never edits an `.adoc` file, it never overwrites or deletes a spreadsheet row, and it asks for explicit approval before the first write to the tracker.
+
+## Prerequisites
+
+Set these up once before you run the skill for the first time.
+
+### Tools on your machine
+
+- Claude Code, with the skill saved as described in the next section.
+- `gws`, the Google Workspace CLI, authenticated against the account that can read the content inventory and edit the findings tracker.
+- `poppler-utils`, which provides `pdftotext` and `pdftoppm`. The skill uses `pdftotext` to read the published output and `pdftoppm` to render a page when it has to tell a content defect from a rendering defect by eye.
+- `python3`, used to parse `gws` JSON output and build the spreadsheet payloads.
+- `git`, with a local clone of the documentation repository.
+
+### Access and inputs
+
+- Edit access to the findings tracker spreadsheet, the same sheet the fix skill later reads.
+- Read access to the content inventory spreadsheet, used to join a section name to a published DITA title and a source file path.
+- The published PDF for the category you want to review, downloaded to a local path.
+- The documentation repository checked out on the branch that holds the migrated structure. For RHACS that is `rhacs-jtbd`, not `main`.
+
+### Before the first run
+
+- Confirm the branch. The skill checks it before reading any `.adoc` file, because the migrated structure does not exist in the same form on the default branch and reading the wrong one produces confident findings about content nobody published.
+- Open the tracker and look at the findings already recorded for another category. New rows are written in the same voice, so the existing ones are the style guide.
+- Check that the PDF you have is current. Every finding is anchored to a page or heading in it, and a stale PDF produces findings that were fixed weeks ago.
 
 ## Save the skill
 
-1. Create the skill folder:
-   ```bash
-   mkdir -p ~/.claude/skills/migrated-content-review
-   ```
-2. Create a file named `SKILL.md` inside that folder. The file must be named `SKILL.md`.
-3. Add the YAML frontmatter shown below as the first lines of the file.
-4. Paste the workflow content from the **Skill** section of this document below the frontmatter.
-5. Save the file and restart Claude Code so it picks up the new skill.
-6. Verify that the skill loaded by starting Claude Code and typing `/migrated-content-review`.
+- Create the skill folder:
 
-## Frontmatter
+```bash
+mkdir -p ~/.claude/skills/migrated-content-review
+```
+
+- Create a file named `SKILL.md` inside that folder. The file must be named `SKILL.md`.
+- Add the YAML frontmatter shown below as the first lines of the file.
+- Paste the workflow content from the **Skill** section of this document below the frontmatter.
+- Save the file and restart Claude Code so it picks up the new skill.
+- Verify that the skill loaded: start Claude Code and type `/migrated-content-review`.
+
+### Frontmatter
 
 ```yaml
 name: migrated-content-review
@@ -39,12 +70,68 @@ allowed-tools: Read, Write, Glob, Grep, Bash, AskUserQuestion
 
 ### Where the skill lives
 
-- **Folder name:** Becomes the skill name and the slash command. Use lowercase and hyphens only.
-- **Description:** Claude reads this to decide when to invoke the skill. State both what it does and when to use it.
-- **`~/.claude/skills`:** Makes the skill available in every project on your machine.
-- **`<repo>/.claude/skills`:** Makes it available only in that repository. Commit it there to share the skill with your team.
+- **Folder name** — becomes the skill name and the slash command. Use lowercase and hyphens only.
+- **`description`** — Claude reads this to decide when to invoke the skill. Name the verbs writers actually use — review, audit, validate — because the skill is usually asked for in those words rather than by name.
+- **`argument-hint`** — shown in the slash command menu. Optional, but it tells the writer what to type.
+- **`allowed-tools`** — the tools the skill may use. This skill needs Bash for `gws` and the PDF tools, Read and Grep for the AsciiDoc source, and `AskUserQuestion` for the approval gate before the first spreadsheet write. It is deliberately not given Edit: the skill must not be able to change `.adoc` files even by accident.
+- **`~/.claude/skills`** — makes the skill available in every project on your machine.
+- **`<repo>/.claude/skills`** — makes it available only in that repository. Commit it there to share the skill with your team.
+
+## Run the skill
+
+Start Claude Code in your documentation repository and type the slash command. You can pass the category and PDF path as arguments, or let Claude ask for them.
+
+```text
+/migrated-content-review Observe <path-to-guide-pdfs>/rhacs-observe-<version>.pdf
+```
+
+Claude echoes back the category, the PDF path, the repository root, and the branch, then works through the comparison. It stops once, before the first write to the spreadsheet, and shows you the findings it intends to insert. That is the moment to cut the ones you disagree with, because every row it writes becomes input to the fix skill later.
+
+## Dry run the workflow
+
+To see what the skill would find without touching the tracker, run it with this instruction:
+
+```text
+I want to perform a DRY RUN of the migrated-content-review skill for the <category> guide.
+Do the full comparison and show me the findings table with page references.
+Do not write anything to the findings spreadsheet.
+Show me the exact gws commands you would run instead.
+```
+
+A dry run is the cheapest way to check that your source branch and your PDF agree before you add rows that somebody else will have to triage.
+
+## Customize the skill for your team
+
+The skill is wired to the RHACS trackers, the `openshift-docs` repository, and one set of guide categories. Each of those is a value in `SKILL.md` rather than logic, so another team can adopt the skill by editing the file.
+
+### 1. Point the skill at your repository and branch
+
+In the **Input** section, change the repo root and branch defaults. Keep the branch confirmation step: reading the wrong branch is the failure that produces the most convincing wrong output.
+
+### 2. Replace the trackers
+
+Change the spreadsheet IDs and tab names in the **Fixed resources** table, then update the column mapping. The skill needs a category column it can use to find where a block starts and ends, a section column, and a notes column to write into. Keep the rule that it only ever inserts rows and never overwrites one.
+
+### 3. Adjust the category list
+
+The **Input** section lists the fourteen RHACS job-based categories. Replace them with your own, or with whatever unit your tracker is grouped by — one publication, one map, one release.
+
+### 4. Rewrite the findings style
+
+The skill writes findings in the voice already used in the sheet. Replace the examples with ones taken verbatim from your own rows. Concrete examples carry far more than an abstract instruction about tone.
+
+### Checklist for a new team
+
+- Repository root and branch updated in the **Input** section.
+- Tracker and inventory spreadsheet IDs, tab names, and column mapping updated.
+- Category list replaced.
+- Findings-style examples replaced with rows from your own sheet.
+- Insert-only rule and the approval gate left as they are.
+- Dry run completed against one small category before the first real write.
 
 ## Skill
+
+The full contents of `SKILL.md` follow, below the frontmatter shown above.
 
 ````text
 # Migrated content review
@@ -80,7 +167,7 @@ Ask for these two and wait for the answers. Do not guess, and do not start with 
 
 Confirm these, defaulting silently if the user does not object:
 
-- **Repo root** — `~/ACS/admin-CCSINTL4110`
+- **Repo root** — `<path-to-docs-repo>`
 - **Branch** — `rhacs-jtbd`. Confirm this branch before reading any `.adoc` file; the
   content does not exist in the same form on `main`.
 
@@ -344,7 +431,7 @@ Study rows 7–38 of the findings sheet before writing anything and match that v
 - Give reasoning and a contrasting correct instance for rendering problems:
   `Note under NVD is not aligned correctly. Looks like it is because these are list items. For contrast, the other NVD with note on this page is a definition list.`
 - Add a priority judgement when the fix may not be worth it:
-  `Not sure if worth fixing since StackRox scanner is deleted in <version>.`
+  `Not sure if worth fixing since StackRox scanner is deleted in 5.0.`
 - Phrase IA concerns as questions, then recommend:
   `This seems to repeat what's later discussed in "Architecture" section - why do we need this? Suggest to make sure info is in other architecture section and remove this one.`
 - Be precise about placement and numbering, argue content gaps from symmetry, cite
@@ -408,14 +495,29 @@ intended, the neighbouring categories are untouched, and the header is shaded.
   and worth raising with the conversion team as a batch rather than fixed topic by topic.
 ````
 
-## Summary reference
+## Prompt elements
 
-- **Inputs:** Guide category and a path to the published guide PDF.
-- **Sources:** AsciiDoc source of record from the docs repository, published PDF output from AEM Guides.
-- **Checks:** Missing, reordered and altered content, broken structure, formatting loss, and quality problems introduced by migration.
-- **Findings:** Written in the established style already used in the tracker, so new rows read like the existing ones.
-- **Output:** Every deviation recorded in the review tracker spreadsheet, followed by a summary report.
-- **Safety:** Read-only on the docs repository. The skill never edits `.adoc` source files.
+What each part of the skill is doing, and why it is written that way.
+
+### Inputs you supply
+
+The category and the PDF path. Everything else is derived. The skill refuses to start with only one of the two, because a review of the wrong category looks exactly like a review of the right one until somebody reads it.
+
+### Read-only on the source
+
+The skill is never given the Edit tool. Review and repair are separate skills on purpose: a reviewer that can also fix will quietly fix, and the human triage step that the fix skill depends on never happens.
+
+### Never invent a finding
+
+Every finding has to cite a real location — a PDF page, a heading, a source path, or both. The constraint exists because the failure mode of a comparison task is plausible invention, and an invented finding costs a reviewer more than a missed one.
+
+### Verify rendering defects by eye
+
+Some defects exist only in the render and not in the content. The skill renders the page with `pdftoppm` and looks before reporting, because a finding that turns out to be a stylesheet artefact sends the fix skill hunting for a topic edit that cannot exist.
+
+### Insert, never overwrite
+
+The tracker is shared and usually open in somebody else's browser. The skill only inserts rows and asks before the first write, so a run can never destroy triage work somebody has already done.
 
 
 ---

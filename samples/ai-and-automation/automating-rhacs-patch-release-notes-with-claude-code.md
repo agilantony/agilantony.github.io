@@ -12,9 +12,38 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# RHACS patch release notes skill
+# Automating RHACS patch release notes with Claude Code
 
 Use this Claude Code skill to produce patch release notes for Red Hat Advanced Cluster Security (RHACS) from a Jira release version. Claude gathers the inputs, syncs the branches, classifies every issue, drafts the notes in house style, lints them with Vale, and pushes a topic branch. You approve each step.
+
+The work the skill removes is not the writing. It is the classification: deciding which of a hundred closed issues belong in a customer-facing release note and which are internal refactoring, then rendering each survivor in the same three-part sentence as every previous release.
+
+The skill stops short of opening a pull request. It pushes a topic branch and leaves the rest to you, because the last review of release note wording should happen in a diff that a human opened deliberately.
+
+## Prerequisites
+
+Set these up once before you run the skill for the first time.
+
+### Tools on your machine
+
+- Claude Code, with the skill saved as described in the next section.
+- The Atlassian MCP server, configured and authenticated, so the skill can list the issues attached to a Jira release version. See the companion guide in this section for the setup.
+- `git`, with a clone of `openshift/openshift-docs` and an `upstream` remote. The skill rebases on `upstream` before it writes anything.
+- `vale`, with the repository's styles synced. The skill runs `vale sync` and then lints only the files it changed.
+- `gh`, the GitHub CLI, used to check whether a related patch release pull request is already open.
+
+### Access and inputs
+
+- The patch release version, for example `4.10.2`, and its GA date.
+- A link to the Jira release board for that version, and a link to the documentation ticket.
+- The list of supported documentation branches the release has to land on.
+- Write access to your fork of `openshift/openshift-docs`, so the topic branch can be pushed.
+
+### Before the first run
+
+- Read two or three existing patch release note modules. The skill matches their tone, and the quickest way to judge its output is to know what it is imitating.
+- Confirm the Jira board link points at the release version rather than a filter. The skill derives the issue list from the version ID in that URL.
+- Decide the base branch. It is derived from the patch version — `4.10.2` implies `rhacs-docs-4.10` — and a wrong base produces a clean-looking branch cut from the wrong place.
 
 ## Save the skill
 
@@ -28,7 +57,7 @@ Use this Claude Code skill to produce patch release notes for Red Hat Advanced C
 5. Save the file and restart Claude Code so it picks up the new skill.
 6. Verify that the skill loaded by starting Claude Code and typing `/rhacs-patch-release-notes`.
 
-## Frontmatter
+### Frontmatter
 
 ```yaml
 name: rhacs-patch-release-notes
@@ -42,6 +71,18 @@ description: Create patch release notes for RHACS from a Jira release version. U
 - **`~/.claude/skills`:** Makes the skill available in every project on your machine.
 - **`<repo>/.claude/skills`:** Makes it available only in that repository. Commit it there to share the skill with your team.
 
+## Run the skill
+
+Start Claude Code in your clone of `openshift/openshift-docs` and type the slash command.
+
+```text
+/rhacs-patch-release-notes
+```
+
+Claude asks for the five inputs, echoes them back, and works through the run. There are two points where it stops. The first is after classification, when it shows a categorized table of every issue with a verdict and the count it intends to document — that is the cheapest place to overrule it, because nothing has been written yet. The second is the Vale review, where it presents each error and warning and waits rather than fixing silently.
+
+After you approve, it writes the modules, updates the attributes and include directives, and pushes the topic branch. Opening the pull request stays manual.
+
 ## Dry run the workflow
 
 To perform a dry run of the **Create the release notes for a patch release** workflow, use the following prompt:
@@ -50,6 +91,36 @@ To perform a dry run of the **Create the release notes for a patch release** wor
 > - Do not execute any git push or git rebase commands. Just list them.
 > - Do not post the comment to the Jira Doc ticket. Just show me the text you would post.
 > - Show me the file content you generated before saving it."
+
+## Customize the skill for your team
+
+The skill is wired to RHACS, the `openshift-docs` repository, and one branch-naming convention. Each of those is a value in `SKILL.md` rather than logic, so another product team can adopt it by editing the file.
+
+### 1. Point the skill at your repository and branches
+
+Change the repository, the `upstream` remote, and the base-branch derivation. The rule that turns `4.10.2` into `rhacs-docs-4.10` is the piece most likely to differ, and getting it wrong produces a branch cut from a plausible but wrong base.
+
+### 2. Replace the issue source
+
+The skill lists issues from a Jira release version through the Atlassian MCP server. If you track releases elsewhere, this is the section that changes most. Keep the requirement that the issue list is derived from a release version rather than a hand-assembled list, because that is what makes the run reproducible.
+
+### 3. Rebuild the classification rules
+
+The include and exclude lists are the heart of the skill. They encode what your team considers customer-facing: user-visible UI changes and customer-reported bugs in, internal refactoring and dependency bumps out. Replace the examples with ones taken verbatim from your own past release notes, and keep the instruction to ask rather than guess when a ticket is borderline.
+
+### 4. Rewrite the house style
+
+The three-part Problem–Solution–Result sentence and the inline CVE format are RHACS conventions. Replace them with your own, and keep the explicit list of what must never appear — internal architecture, memory figures, implementation detail — because that list is doing more work than the positive instruction.
+
+### Checklist for a new team
+
+- Repository, remote, and base-branch derivation updated.
+- Issue source and release-version lookup replaced.
+- Include and exclude classification lists rebuilt from your own release notes.
+- House-style sentence pattern and CVE format replaced.
+- File paths and attribute names updated for your repository layout.
+- Approval gates after classification and after Vale left as they are.
+- Dry run completed against a past release before the first real run.
 
 ## Skill
 
@@ -183,6 +254,34 @@ When this command is triggered, Claude must follow these steps in order:
 - **Classification:** Security vulnerabilities, filtered bug fixes, uncertain tickets, approval-gated analysis table.
 - **Writing rules:** Three-part structure, 1–2 sentences, no internals, inline CVE entries, targeted AsciiDoc files.
 - **Validation & delivery:** Interactive Vale review, accepted exceptions, push topic branch (PR creation remains manual).
+
+## Prompt elements
+
+What each part of the skill is doing, and why it is written that way.
+
+### Inputs gathered up front
+
+All five inputs are collected before any branch is touched. Gathering them first means the expensive part of the run — branch syncing and issue classification — never starts against a half-specified release.
+
+### Sync before branching
+
+The base branch is rebased on `upstream` and the topic branch is cut from the fresh upstream source rather than from whatever was checked out locally. A stale local base is the failure that produces a clean diff against the wrong content.
+
+### Classification is approval-gated
+
+The skill presents a categorized table and a count, then stops. It is gated because the include and exclude rules are judgment encoded as examples, and judgment encoded as examples is right most of the time rather than all of the time. Reviewing a table costs a minute; reviewing a finished release note for an issue that should never have been in it costs more.
+
+### When in doubt, ask
+
+A ticket that fits neither list is brought to the user rather than decided. The alternative is a confident guess, and a confident guess in a release note reaches customers.
+
+### No internals in the prose
+
+The explicit list of things that must never appear — architecture, query patterns, memory figures, deserialization detail — does more work than the positive style rule. Release note drafts fail by explaining the implementation, and naming the failure directly is what prevents it.
+
+### Vale review is interactive
+
+Errors and warnings are presented for approval rather than auto-fixed, with a short list of exceptions that are usually acceptable. Auto-fixing a style warning inside quoted error text changes the quoted text, which is a defect the linter cannot see.
 
 
 ---

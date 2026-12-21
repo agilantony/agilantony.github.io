@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Preview link check skill"
+title: "Auditing deploy previews for broken links with Claude Code"
 category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to build a Claude Code skill that audits the Netlify deploy previews of openshift-docs pull requests for broken links and missing anchors and writes a Markdown report, so that I can check a batch of pull requests without opening every preview page myself."
 contributed_to: "Customer Content Services (CCS) team"
@@ -12,23 +12,59 @@ contributed_to: "Customer Content Services (CCS) team"
 
 ---
 
-# Preview link check skill
+# Auditing deploy previews for broken links with Claude Code
 
-Use this Claude Code skill to audit the Netlify deploy previews of a batch of `openshift/openshift-docs` pull requests. Claude pulls the preview URLs from the latest previewbot comment, crawls the main content column of each page, verifies that every link and fragment resolves, filters out known false positives against the local AsciiDoc source, and writes a Markdown report covering only the pull requests that are actually broken.
+Use this Claude Code skill to audit the Netlify deploy previews of a batch of `openshift/openshift-docs` pull requests. You give Claude a list of PR numbers. Claude pulls the preview URL from the latest previewbot comment on each one, crawls the main content column of every page, follows each link, checks each fragment against the anchors that actually exist on the target page, and writes a Markdown report.
+
+The report lists only the pull requests that are genuinely broken. Clean ones go in an appendix, because a report that lists everything is a report nobody reads twice.
+
+The skill is read-only. It never edits, commits, or pushes. If it spots a fix it names it in the report rather than applying it.
+
+## Prerequisites
+
+Set these up once before you run the skill for the first time.
+
+### Tools on your machine
+
+- Claude Code, with the skill saved as described in the next section.
+- `gh`, the GitHub CLI, authenticated against an account that can read `openshift/openshift-docs`. The skill uses it to find the previewbot comment on each pull request.
+- `python3`, used by the two crawling scripts.
+- `git`, with a local clone of `openshift/openshift-docs` for the source cross-check.
+
+### Access and inputs
+
+- The pull request numbers you want to audit, as arguments or pasted as a list.
+- A local clone of `openshift/openshift-docs`, on any branch. The clone is read for the source cross-check in step 4 and is never written to.
+- An output path for the report. The default is outside the repository working tree, and it should stay that way.
+
+### Before the first run
+
+- Confirm each pull request actually has a previewbot comment. A preview that has not finished building yet produces an empty crawl rather than an error.
+- Decide whether you are updating an existing report. The skill appends to a report at the same path rather than overwriting it, so a second run on the same day extends the first.
+
+## Helper scripts
+
+The skill folder ships three scripts that the workflow calls:
+
+- **`scripts/collect-previews.sh`** reads the latest previewbot comment on each pull request and collects the preview URLs.
+- **`scripts/crawl.py`** crawls the main content column of each preview page, deduplicates targets globally, and requests each unique target once.
+- **`scripts/verify-anchors.py`** resolves each flagged URL back to its `.adoc` source and checks whether the fragment corresponds to a real anchor.
 
 ## Save the skill
 
-1. Create the skill folder:
-   ```bash
-   mkdir -p ~/.claude/skills/preview-link-check
-   ```
-2. Create a file named `SKILL.md` inside that folder. The file must be named `SKILL.md`.
-3. Add the YAML frontmatter shown below as the first lines of the file.
-4. Paste the workflow content from the **Skill** section of this document below the frontmatter.
-5. Save the file and restart Claude Code so it picks up the new skill.
-6. Verify that the skill loaded by starting Claude Code and typing `/preview-link-check`.
+- Create the skill folder:
 
-## Frontmatter
+```bash
+mkdir -p ~/.claude/skills/preview-link-check
+```
+
+- Create a file named `SKILL.md` inside that folder. The file must be named `SKILL.md`.
+- Add the YAML frontmatter shown below as the first lines of the file.
+- Paste the workflow content from the **Skill** section of this document below the frontmatter.
+- Save the file and restart Claude Code so it picks up the new skill.
+- Verify that the skill loaded: start Claude Code and type `/preview-link-check`.
+
+### Frontmatter
 
 ```yaml
 name: preview-link-check
@@ -39,20 +75,63 @@ allowed-tools: Read, Write, Glob, Grep, Bash
 
 ### Where the skill lives
 
-- **Folder name:** Becomes the skill name and the slash command. Use lowercase and hyphens only.
-- **Description:** Claude reads this to decide when to invoke the skill. State both what it does and when to use it.
-- **`~/.claude/skills`:** Makes the skill available in every project on your machine.
-- **`<repo>/.claude/skills`:** Makes it available only in that repository. Commit it there to share the skill with your team.
+- **Folder name** — becomes the skill name and the slash command. Use lowercase and hyphens only.
+- **`description`** — Claude reads this to decide when to invoke the skill. State both what it does and when to use it.
+- **`argument-hint`** — shown in the slash command menu. Here it carries an example list of PR numbers, which is the fastest way to show the expected input.
+- **`allowed-tools`** — the tools the skill may use. This skill needs Bash to run the three helper scripts, and Read, Glob and Grep for the source cross-check. It is given Write only so that it can save the report, which is why the report is written outside the git working tree.
+- **`~/.claude/skills`** — makes the skill available in every project on your machine.
+- **`<repo>/.claude/skills`** — makes it available only in that repository. Commit it there to share the skill with your team.
 
-## Helper scripts
+## Run the skill
 
-The skill folder ships three scripts that the workflow calls:
+Start Claude Code in your clone of `openshift/openshift-docs` and type the slash command with the pull request numbers.
 
-- **`scripts/collect-previews.sh`** collects the preview URLs from the latest previewbot comment on each pull request.
-- **`scripts/crawl.py`** crawls the main content column of each preview page and collects the links.
-- **`scripts/verify-anchors.py`** checks that every fragment resolves to an anchor that exists on the target page.
+```text
+/preview-link-check 112160 112161 112167
+```
+
+Claude echoes back the pull requests, the resolved preview URLs, and the report path, then crawls. The run is unattended — there is no approval gate, because nothing is written anywhere except the report file.
+
+## Dry run the workflow
+
+To see the scope of a run before committing to a full crawl, use this instruction:
+
+```text
+I want to perform a DRY RUN of the preview-link-check skill for PRs <numbers>.
+Resolve the preview URLs and show me the page count you would crawl.
+Do not crawl, and do not write a report.
+```
+
+This is worth doing for a large batch, where the crawl is the expensive part and a wrong preview URL wastes all of it.
+
+## Customize the skill for your team
+
+The skill is wired to `openshift/openshift-docs`, its previewbot, and the Netlify preview URL shape. Each of those is a value in `SKILL.md` rather than logic.
+
+### 1. Point the skill at your repository and preview host
+
+Change the repository and the preview URL pattern in the **Input** section. If your previews come from somewhere other than Netlify, `scripts/collect-previews.sh` is the only script that needs rewriting; the crawler and the anchor verifier work on any HTML.
+
+### 2. Change the content selector
+
+`scripts/crawl.py` restricts itself to the main content column. That selector is specific to the openshift-docs theme and is the single most important thing to get right: widen it and every page's navigation and footer links get reported on every page.
+
+### 3. Rebuild the false-positive list
+
+Step 4 cross-checks each anchor miss against the AsciiDoc source. The dominant false positive on openshift-docs is a `page#page-top-id` link, where the rendered `<h1>` carries no `id` but the link still lands correctly. Your site will have its own dominant pattern; find it before you trust the raw output, because it is typically the large majority of raw anchor misses.
+
+### Checklist for a new team
+
+- Repository and preview URL pattern updated in the **Input** section.
+- `collect-previews.sh` rewritten if previews do not come from Netlify.
+- Content selector in `crawl.py` updated for your theme.
+- False-positive cross-check in step 4 rebuilt around your own dominant pattern.
+- Report path kept outside the git working tree.
+- Read-only rule left as it is.
 
 ## Skill
+
+The full contents of `SKILL.md` follow, below the frontmatter shown above.
 
 ````text
 # Preview link check
@@ -283,14 +362,29 @@ failure type. Give the report path. Call out explicitly anything you could not
 verify, rather than presenting it as confirmed.
 ````
 
-## Summary reference
+## Prompt elements
 
-- **Inputs:** One or more `openshift/openshift-docs` pull request numbers.
-- **Discovery:** Preview URLs taken from the latest previewbot comment on each pull request.
-- **Crawl:** Only the main content column, so navigation and footer links are not reported.
-- **Verification:** Every link followed and every fragment checked against the anchors on the target page.
-- **Filtering:** Known false positives excluded by checking the local AsciiDoc source.
-- **Output:** A Markdown report listing only the pull requests that are genuinely broken. Read-only: never edits, commits, or pushes.
+What each part of the skill is doing, and why it is written that way.
+
+### Report only what is broken
+
+A clean pull request appears in the appendix and nowhere else. The rule exists because the output of this skill is read under time pressure, usually just before a merge, and a report padded with passing results gets skimmed instead of read.
+
+### Never report an unverified finding
+
+Every failure class the crawler produces has a known false-positive mode. The skill is told that a false positive costs more than a missed edge case, because it sends a writer chasing a link that already works — and after one of those, the next report is not trusted.
+
+### Crawl only the main content column
+
+Navigation and footer links are identical on every page. Crawling them turns one broken nav link into a finding on every page of the site, which buries the real results.
+
+### Deduplicate before requesting
+
+Targets are deduplicated globally and each unique URL is requested exactly once. On a docs site with heavy cross-linking this is the difference between a crawl that finishes and one that rate-limits.
+
+### Write the report outside the working tree
+
+A report saved inside the repository can be swept into a commit by a stray `git add .`. The default path is deliberately a sibling of the repo rather than a path inside it.
 
 
 ---

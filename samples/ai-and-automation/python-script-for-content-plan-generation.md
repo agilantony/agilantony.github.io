@@ -12,7 +12,7 @@ contributed_to: "RHACS documentation"
 
 ---
 
-# Content plan generator
+# Python script for content plan generation
 
 Use this Python script to generate the ACS release content plan as an AsciiDoc file, with every milestone date calculated in business days from the GA date. The script also converts the plan to HTML and DOCX.
 
@@ -54,11 +54,25 @@ Use this prompt to regenerate the script or adapt it for another product. Edit t
 
 ## Prerequisites
 
-* Python 3.6 or later (the script uses f-strings).
+Set these up once before you run the script for the first time.
+
+### Tools on your machine
+
+* Python 3.6 or later. The script uses f-strings and will not parse on anything older.
 
 * `asciidoctor` and `pandoc` on your `PATH`, only if you want HTML and DOCX output. The script still writes the AsciiDoc file without them.
 
-* A holidays text file listing one date per line in `mm/dd/yyyy` format.
+### Access and inputs
+
+* A holidays text file listing one date per line in `mm/dd/yyyy` format. Milestones are counted in business days, so a missing holiday silently shifts every date after it.
+
+* The release GA date, which is the anchor every other milestone is derived from.
+
+### Before the first run
+
+* Check that the holidays file covers the whole release window rather than just the current quarter. The failure is quiet: the schedule still generates, it is simply wrong towards the end.
+
+* Run it once against a release you have already planned by hand. Comparing the output against dates you know are right is the quickest way to confirm that your holiday list and milestone offsets match how your team actually schedules.
 
 ## Save the script
 

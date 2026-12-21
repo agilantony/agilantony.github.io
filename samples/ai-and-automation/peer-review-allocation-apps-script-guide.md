@@ -12,7 +12,7 @@ contributed_to: "CCS team"
 
 ---
 
-# Peer review allocation script
+# Peer review allocation apps script guide
 
 Use this Google Apps Script to assign each writer a peer reviewer at random, ensuring no one reviews themselves. The script writes the result to a Google Sheet tab named `Peer Review Allocations`.
 
@@ -40,6 +40,26 @@ Use the following prompt to regenerate the script or adapt it for another team. 
 * Ask whether the shuffle is uniformly random so Gemini names the Fisher-Yates algorithm.
 
 Test the script across multiple runs before trusting it—every iteration can look plausible even when derangement constraints are edge-tested.
+
+## Prerequisites
+
+Set these up once before you run the script for the first time.
+
+### Tools on your machine
+
+* A browser signed in to the Google account that owns the sheet. Apps Script runs in Google's environment, so nothing is installed locally.
+
+### Access and inputs
+
+* Edit access to the Google Sheet that will hold the allocations. The script creates or overwrites a tab named `Peer Review Allocations`.
+
+* The list of writers to allocate, which you paste into the `writers` array in the script.
+
+### Before the first run
+
+* Check that no existing tab is named `Peer Review Allocations`. The script writes to that name and will overwrite what is there.
+
+* Confirm the writers list has at least three names. With two, the only derangement is a mutual swap, which is a valid allocation but not a useful one.
 
 ## Save the script
 
