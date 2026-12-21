@@ -7,15 +7,9 @@ title: "Quick reference guide"
 
 Short, task-focused guides that get a reader through one job end to end.
 
-6 samples.
+5 samples.
 
 ---
-
-### [Peer review allocation apps script guide](./peer-review-allocation-apps-script-guide.html)
-
-As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Google Apps Script that randomly allocates peer reviewers and how to save and run it in Google sheets, so that I can automate the review rotation without writing JavaScript myself.
-
-*Contributed to: CCS team*
 
 ### [How to use the Tig tool to browse commit logs](./using-the-tig-tool-to-browse-commit-logs.html)
 

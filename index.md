@@ -16,6 +16,7 @@ Guides to automating documentation work with AI assistants and generated scripts
 - [Automating RHACS patch release notes with Claude Code](./samples/ai-and-automation/automating-rhacs-patch-release-notes-with-claude-code.html)
 - [Set up and authenticate Atlassian MCP server in Claude Code](./samples/ai-and-automation/set-up-and-authenticate-atlassian-mcp-server-in-claude-code.html)
 - [Python script for content plan generation](./samples/ai-and-automation/python-script-for-content-plan-generation.html)
+- [Peer review allocation apps script guide](./samples/ai-and-automation/peer-review-allocation-apps-script-guide.html)
 
 ## [Git workflow](./samples/git-workflow/)
 
@@ -33,7 +34,6 @@ Full-length command-line reference guides covering installation, syntax, and ope
 
 Short, task-focused guides that get a reader through one job end to end.
 
-- [Peer review allocation apps script guide](./samples/quick-reference/peer-review-allocation-apps-script-guide.html)
 - [How to use the Tig tool to browse commit logs](./samples/quick-reference/using-the-tig-tool-to-browse-commit-logs.html)
 - [How to search and replace with the Vim editor](./samples/quick-reference/search-and-replace-with-the-vim-editor.html)
 - [How to copy the Prow script from the main branch to a selected product branch](./samples/quick-reference/copying-the-prow-script-to-a-product-branch.html)

@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "Peer review allocation apps script guide"
-category: "Quick reference guide"
+category: "AI and automation"
 user_story: "As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Google Apps Script that randomly allocates peer reviewers and how to save and run it in Google sheets, so that I can automate the review rotation without writing JavaScript myself."
 contributed_to: "CCS team"
 ---
 
-*Quick reference guide* &nbsp;|&nbsp; Contributed to: **CCS team**
+*AI and automation* &nbsp;|&nbsp; Contributed to: **CCS team**
 
 > **User story.** As a Technical Writer at Red Hat, I want to know how to prompt Gemini to generate a Google Apps Script that randomly allocates peer reviewers and how to save and run it in Google sheets, so that I can automate the review rotation without writing JavaScript myself.
 
@@ -191,4 +191,4 @@ function allocateSingleRandomReview() {
 
 Originally written for Red Hat product documentation. Copyright Red Hat, Inc. Reproduced here as a writing sample.
 
-[&larr; Back to Quick reference guide](./) &nbsp;|&nbsp; [All writing samples](../../)
+[&larr; Back to AI and automation](./) &nbsp;|&nbsp; [All writing samples](../../)
