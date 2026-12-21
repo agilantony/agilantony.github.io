@@ -15,10 +15,10 @@ README listing what is inside.
 
 | Documentation type | Samples | Browse here | Read online |
 |---|---|---|---|
-| AI and automation | 3 | [`samples/ai-and-automation/`](./samples/ai-and-automation/) | [link](https://agilantony.github.io/samples/ai-and-automation/) |
+| AI and automation | 4 | [`samples/ai-and-automation/`](./samples/ai-and-automation/) | [link](https://agilantony.github.io/samples/ai-and-automation/) |
 | Git workflow | 1 | [`samples/git-workflow/`](./samples/git-workflow/) | [link](https://agilantony.github.io/samples/git-workflow/) |
 | Command-line reference guide | 1 | [`samples/command-line-reference/`](./samples/command-line-reference/) | [link](https://agilantony.github.io/samples/command-line-reference/) |
-| Quick reference guide | 6 | [`samples/quick-reference/`](./samples/quick-reference/) | [link](https://agilantony.github.io/samples/quick-reference/) |
+| Quick reference guide | 5 | [`samples/quick-reference/`](./samples/quick-reference/) | [link](https://agilantony.github.io/samples/quick-reference/) |
 | Feature documentation | 4 | [`samples/feature-documentation/`](./samples/feature-documentation/) | [link](https://agilantony.github.io/samples/feature-documentation/) |
 | Troubleshooting guide | 2 | [`samples/troubleshooting/`](./samples/troubleshooting/) | [link](https://agilantony.github.io/samples/troubleshooting/) |
 | Service description | 1 | [`samples/service-description/`](./samples/service-description/) | [link](https://agilantony.github.io/samples/service-description/) |
